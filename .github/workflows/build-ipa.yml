@@ -1,0 +1,173 @@
+name: Build Infinitok IPA
+
+# 手動執行：Actions → Build Infinitok IPA → Run workflow
+# 需要提供「已解密」的 TikTok .ipa 直接下載連結。
+# 產出的 IPA 會放在本次執行的 Artifacts（以及可選的 GitHub Release）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      ipa_url:
+        description: "已解密 TikTok .ipa 的直接下載連結 (Direct link to a decrypted TikTok .ipa)"
+        required: true
+        type: string
+      patch_sideload:
+        description: "用 ipapatch 修補成側載版 (Patch for sideloading with ipapatch)"
+        type: boolean
+        default: true
+      alternate_icons:
+        description: "加入替換 App 圖示 (Add alternate app icons)"
+        type: boolean
+        default: true
+      remove_extensions:
+        description: "移除 App 內建擴充功能 PlugIns，提高側載成功率 (Remove app extensions)"
+        type: boolean
+        default: false
+      create_release:
+        description: "建立草稿 Release 並附上 IPA (Create draft release with the IPA attached)"
+        type: boolean
+        default: false
+      sdk_version:
+        description: "iOS SDK 版本"
+        type: string
+        default: "16.5"
+
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-ipa:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      IPA_URL: ${{ inputs.ipa_url }}
+      SDK_VERSION: ${{ inputs.sdk_version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential fakeroot rsync curl perl git libplist-utils zip unzip python3-venv
+
+      - name: Cache Theos
+        id: theos-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/theos
+          key: theos-${{ runner.os }}-sdk${{ inputs.sdk_version }}-v1
+
+      - name: Install Theos
+        if: steps.theos-cache.outputs.cache-hit != 'true'
+        run: |
+          export THEOS="$HOME/theos"
+          bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
+
+      - name: Fetch iOS SDK
+        if: steps.theos-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone -n --depth=1 --filter=tree:0 https://github.com/theos/sdks/ sdks
+          cd sdks
+          git sparse-checkout set --no-cone "iPhoneOS${SDK_VERSION}.sdk"
+          git checkout
+          rm -rf "$HOME/theos/sdks/iPhoneOS${SDK_VERSION}.sdk"
+          mv "iPhoneOS${SDK_VERSION}.sdk" "$HOME/theos/sdks/"
+          cd .. && rm -rf sdks
+
+      - name: Build tweak (.deb, rootful — used for injection)
+        run: |
+          export THEOS="$HOME/theos"
+          make clean
+          make package FINALPACKAGE=1
+          mkdir -p out
+          cp packages/*.deb out/ 2>/dev/null || cp Packages/*.deb out/
+          ls -la out
+
+      - name: Download TikTok IPA
+        run: |
+          curl -fL --retry 3 --retry-delay 5 -o input.ipa "$IPA_URL"
+          # 確認是有效的 zip / ipa
+          unzip -l input.ipa | grep -q 'Payload/.*\.app/' || { echo "::error::下載的檔案不是有效的 IPA"; exit 1; }
+          ls -la input.ipa
+
+      - name: Install cyan (pyzule-rw)
+        run: |
+          python3 -m venv .venv
+          . .venv/bin/activate
+          pip install -q --upgrade pip
+          pip install -q "https://github.com/asdfzxcvbn/pyzule-rw/archive/main.zip"
+
+      - name: Inject tweak into IPA
+        run: |
+          . .venv/bin/activate
+          EXTRA=""
+          if [ "${{ inputs.remove_extensions }}" = "true" ]; then EXTRA="-e"; fi
+          cyan -i input.ipa -o Infinitok.ipa -f out/*.deb -c 9 -m 14.0 -u $EXTRA
+          ls -la Infinitok.ipa
+
+      - name: Add alternate app icons
+        if: ${{ inputs.alternate_icons }}
+        run: |
+          . .venv/bin/activate
+          pip install -q pillow
+          rm -rf ipa-x && mkdir ipa-x && cd ipa-x
+          unzip -q ../Infinitok.ipa
+          APP_DIR="$(find Payload -maxdepth 1 -iname '*.app' | head -n1)"
+          [ -n "$APP_DIR" ] || { echo "::error::找不到 Payload/*.app"; exit 1; }
+          python3 ../Tools/apply_alternate_icons.py "$APP_DIR" ../icons
+          python3 ../Tools/verify_alternate_icons.py "$APP_DIR"
+          rm -f ../Infinitok.ipa
+          zip -qr -9 ../Infinitok.ipa Payload
+          cd .. && rm -rf ipa-x
+
+      - name: Patch for sideloading (ipapatch)
+        if: ${{ inputs.patch_sideload }}
+        env:
+          IPAPATCH_VERSION: v2.1.3
+        run: |
+          curl -fL -o ipapatch \
+            "https://github.com/asdfzxcvbn/ipapatch/releases/download/${IPAPATCH_VERSION}/ipapatch.linux-amd64"
+          chmod +x ipapatch
+          ./ipapatch --input Infinitok.ipa --inplace --noconfirm
+
+      - name: Name the IPA
+        run: |
+          VERSION="$(awk -F': ' '/^Version:/{print $2}' control | tr -d '[:space:]')"
+          TT_VER="$(unzip -p Infinitok.ipa 'Payload/*.app/Info.plist' > /tmp/Info.plist && plistutil -i /tmp/Info.plist -f xml -o - 2>/dev/null | awk '/CFBundleShortVersionString/{getline; gsub(/.*<string>|<\/string>.*/,""); print; exit}')"
+          SUFFIX=$([ "${{ inputs.patch_sideload }}" = "true" ] && echo patched || echo unpatched)
+          NAME="Infinitok_${VERSION}_TikTok_${TT_VER:-unknown}_${SUFFIX}.ipa"
+          mv Infinitok.ipa "$NAME"
+          echo "IPA_NAME=$NAME" >> "$GITHUB_ENV"
+          echo "TWEAK_VERSION=$VERSION" >> "$GITHUB_ENV"
+          ls -la "$NAME"
+          echo "### ✅ IPA 完成：\`$NAME\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.IPA_NAME }}
+          path: ${{ env.IPA_NAME }}
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: infinitok-deb
+          path: out/*.deb
+          retention-days: 7
+
+      - name: Create draft release
+        if: ${{ inputs.create_release }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.TWEAK_VERSION }}-${{ github.run_number }}
+          name: Infinitok ${{ env.TWEAK_VERSION }} (build ${{ github.run_number }})
+          files: |
+            ${{ env.IPA_NAME }}
+            out/*.deb
+          draft: true

@@ -576,6 +576,38 @@ static NSDictionary<NSString *, NSString *> *InfinitokStringsDictionaryAtPath(NS
     }
 }
 
+// Maps an iOS language identifier to the .lproj names to try, most specific first.
+// e.g. "zh-Hant-TW" -> zh-Hant-TW, zh-Hant ; "zh-TW"/"zh-HK"/"zh-MO" -> zh-TW, zh-Hant ;
+// "zh-Hans-CN" -> zh-Hans-CN, zh-Hans (never falls back to bare "zh", so Simplified users don't get Traditional).
+static NSArray<NSString *> *InfinitokLprojCandidates(NSString *language) {
+    NSMutableArray<NSString *> *out = [NSMutableArray array];
+    NSString *normalized = [language stringByReplacingOccurrencesOfString:@"_" withString:@"-"];
+    NSArray<NSString *> *parts = [normalized componentsSeparatedByString:@"-"];
+    NSString *base = parts.firstObject.lowercaseString ?: @"";
+    if ([base isEqualToString:@"zh"]) {
+        [out addObject:normalized];
+        BOOL traditional = NO;
+        for (NSString *part in parts) {
+            NSString *p = part.uppercaseString;
+            if ([p isEqualToString:@"HANT"] || [p isEqualToString:@"TW"] || [p isEqualToString:@"HK"] || [p isEqualToString:@"MO"]) {
+                traditional = YES;
+            }
+        }
+        BOOL simplified = NO;
+        for (NSString *part in parts) {
+            if ([part.uppercaseString isEqualToString:@"HANS"]) simplified = YES;
+        }
+        if (simplified) traditional = NO;
+        [out addObject:traditional ? @"zh-Hant" : @"zh-Hans"];
+        return out;
+    }
+    for (NSInteger i = (NSInteger)parts.count; i >= 1; i--) {
+        NSString *candidate = [[parts subarrayWithRange:NSMakeRange(0, (NSUInteger)i)] componentsJoinedByString:@"-"];
+        if (![out containsObject:candidate]) [out addObject:candidate];
+    }
+    return out;
+}
+
 static NSString *InfinitokPreferredLanguageCode(void) {
     for (NSString *language in InfinitokRawPreferredLanguages()) {
         NSString *base = [language componentsSeparatedByString:@"-"].firstObject;
@@ -619,12 +651,11 @@ NSString *InfinitokLocalizedString(NSString *key) {
     NSBundle *bundle = InfinitokBundle();
     if (bundle) {
         for (NSString *language in InfinitokRawPreferredLanguages()) {
-            NSString *lprojPath = [bundle pathForResource:language ofType:@"lproj"];
-            if (!lprojPath) {
-                NSString *baseLanguage = [language componentsSeparatedByString:@"-"].firstObject;
-                lprojPath = [bundle pathForResource:baseLanguage ofType:@"lproj"];
-            }
-            if (lprojPath) {
+            for (NSString *candidate in InfinitokLprojCandidates(language)) {
+                NSString *lprojPath = [bundle pathForResource:candidate ofType:@"lproj"];
+                if (!lprojPath) {
+                    continue;
+                }
                 NSString *value = InfinitokStringsDictionaryAtPath(lprojPath)[key];
                 if (value) {
                     return value;

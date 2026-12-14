@@ -1,0 +1,314 @@
+/* Infinitok Settings — 繁體中文 (Traditional Chinese) */
+
+"settings.title" = "Infinitok 設定";
+
+"section.feed" = "動態";
+"section.profile" = "個人資料";
+"section.confirm" = "確認";
+"section.other" = "其他";
+"section.region" = "地區";
+"section.live_button" = "直播按鈕功能";
+"section.playback_speed" = "播放速度";
+"section.developer" = "開發者";
+"section.extra" = "額外功能";
+
+"extra.save_comment_media.title" = "儲存評論中的圖片";
+"extra.save_comment_media.detail" = "長按評論中的圖片和貼圖即可儲存";
+
+"extra.exact_follower_count.title" = "精確粉絲數";
+"extra.exact_follower_count.detail" = "顯示完整的粉絲數字，而不是縮寫";
+
+"extra.copy_comment_no_username.title" = "複製評論（不含使用者名稱）";
+"extra.copy_comment_no_username.detail" = "長按評論複製文字，若開頭有 @提及會自動移除";
+
+"extra.post_stats.title" = "貼文數據";
+"extra.post_stats.detail" = "在下載選單中加入「貼文數據」選項";
+
+"extra.hide_tako_button.title" = "隱藏 Tako 按鈕";
+"extra.hide_tako_button.detail" = "隱藏動態上的 TikTok AI 助理入口";
+
+"extra.translate_comments.title" = "翻譯評論";
+"extra.translate_comments.detail" = "強制在每則評論上顯示 TikTok 內建的「查看譯文」按鈕";
+
+
+"extra.hide_ai_videos.title" = "隱藏 AI 影片";
+"extra.hide_ai_videos.detail" = "略過動態中被 TikTok 標示為 AI 生成內容的影片";
+
+"extra.watch_stories_anonymously.title" = "匿名觀看限時動態";
+"extra.watch_stories_anonymously.detail" = "觀看他人限時動態時，不送出 TikTok 的觀看紀錄回報";
+
+"extra.visit_profiles_privately.title" = "私下瀏覽個人資料";
+"extra.visit_profiles_privately.detail" = "瀏覽他人個人資料時，不送出 TikTok 的瀏覽紀錄回報";
+
+"extra.read_chats_anonymously.title" = "隱藏已讀";
+"extra.read_chats_anonymously.detail" = "開啟聊天時不送出已讀回條";
+
+"extra.story_download.title" = "下載限時動態";
+"extra.story_download.detail" = "在 TikTok 限時動態加入下載按鈕";
+
+"extra.story_view_count.title" = "限時動態觀看次數";
+"extra.story_view_count.detail" = "顯示有多少人看過這則限時動態";
+
+"extra.hide_typing_indicator.title" = "隱藏輸入中提示";
+"extra.hide_typing_indicator.detail" = "對方不會看到您正在輸入";
+
+"extra.anti_delete_messages.title" = "保留已刪除／收回的訊息";
+"extra.anti_delete_messages.detail" = "對方刪除或收回訊息後，仍可看到訊息內容";
+
+"extra.dm_delete_confirmation.title" = "刪除訊息前確認";
+"extra.dm_delete_confirmation.detail" = "刪除訊息前先詢問";
+
+"extra.disable_phone_binding_popup.title" = "停用綁定手機彈窗";
+"extra.disable_phone_binding_popup.detail" = "不再讓 TikTok 一直要求您綁定手機號碼";
+
+"extra.save_to_vault.title" = "下載內容存入保險庫";
+"extra.save_to_vault.detail" = "下載的所有內容也會複製一份到 App 內的媒體保險庫";
+
+"extra.media_vault.title" = "媒體保險庫";
+"extra.media_vault.detail" = "瀏覽、分享或刪除保險庫中儲存的所有內容";
+"extra.save_dm_media.title" = "儲存訊息中的媒體";
+"extra.save_dm_media.detail" = "長按聊天中傳送的圖片即可儲存";
+"extra.lock_chats.title" = "鎖定聊天";
+"extra.lock_chats.detail" = "開啟訊息收件匣需要 Face ID／密碼";
+
+"extra.lock_favorites.title" = "鎖定我的珍藏";
+"extra.lock_favorites.detail" = "開啟「我的珍藏」需要 Face ID／密碼";
+
+"extra.disable_feed_refresh.title" = "停用動態重新整理";
+"extra.disable_feed_refresh.detail" = "再次點擊「首頁」分頁時不會重新整理動態";
+
+"extra.exact_view_count.title" = "精確觀看次數";
+"extra.exact_view_count.detail" = "在個人資料的影片格中顯示精確的觀看次數／按讚數";
+"extra.confirm_repost.title" = "轉發前確認";
+"extra.confirm_repost.detail" = "轉發影片前先詢問";
+
+"extra.confirm_favorite.title" = "加入我的珍藏前確認";
+"extra.confirm_favorite.detail" = "將影片加入「我的珍藏」前先詢問";
+
+"extra.confirm_send_comment.title" = "送出評論前確認";
+"extra.confirm_send_comment.detail" = "送出評論前先詢問";
+"extra.hide_caption.title" = "隱藏說明文字／主題標籤";
+"extra.hide_caption.detail" = "隱藏動態上的影片說明文字";
+
+"extra.hide_comments_button.title" = "隱藏評論按鈕";
+"extra.hide_comments_button.detail" = "隱藏動態上的評論按鈕／評論數";
+
+"extra.hide_likes_button.title" = "隱藏按讚按鈕";
+"extra.hide_likes_button.detail" = "隱藏動態上的按讚按鈕／按讚數";
+
+"extra.hide_music.title" = "隱藏聲音名稱";
+"extra.hide_music.detail" = "隱藏動態上的聲音／音樂名稱";
+
+"extra.hide_share_button.title" = "隱藏分享按鈕";
+"extra.hide_share_button.detail" = "隱藏動態上的分享按鈕";
+
+"extra.hide_search_button.title" = "隱藏搜尋按鈕";
+"extra.hide_search_button.detail" = "隱藏搜尋圖示";
+
+"extra.hide_account_suggestions.title" = "隱藏推薦帳號";
+"extra.hide_account_suggestions.detail" = "隱藏推薦帳號卡片（可能不完全準確）";
+"extra.hide_live_button.title" = "隱藏直播按鈕";
+"extra.hide_live_button.detail" = "隱藏動態中的直播入口按鈕";
+"extra.hide_download_button_native.title" = "隱藏下載按鈕";
+"extra.hide_download_button_native.detail" = "隱藏影片上 TikTok 原生的下載列／按鈕";
+"extra.hide_video_button.title" = "隱藏拍攝按鈕";
+"extra.hide_video_button.detail" = "隱藏分頁列上用來錄製／發佈新影片的「+」按鈕";
+
+
+"extra.fast_logout.title" = "快速登出";
+"extra.fast_logout.detail" = "登出時略過確認";
+
+"extra.auto_clear_history.title" = "自動清除紀錄";
+"extra.auto_clear_history.detail" = "啟動後不久自動清除搜尋紀錄（可能不完全準確）";
+"extra.persistent_progress_slider.title" = "常駐進度條";
+"extra.persistent_progress_slider.detail" = "影片上始終顯示可拖曳的進度條";
+
+"extra.exact_timestamp.title" = "顯示精確發佈時間";
+"extra.exact_timestamp.detail" = "顯示影片確切的發佈時間，而不只是相對日期";
+
+"extra.oled_mode.title" = "OLED 模式";
+"extra.oled_mode.detail" = "整個 App 使用純黑背景和深色鍵盤";
+
+"extra.faster_feed_scrolling.title" = "加快動態滑動";
+"extra.faster_feed_scrolling.detail" = "降低滑動減速，讓滑影片時更流暢俐落";
+
+"extra.show_only_favorites.title" = "只顯示我的珍藏";
+"extra.show_only_favorites.detail" = "隱藏「我的珍藏」中的聲音／主題標籤／使用者分頁（可能不完全準確）";
+
+
+
+"extra.force_new_profile_ui.title" = "強制使用新版個人資料介面";
+"extra.force_new_profile_ui.detail" = "強制開啟 TikTok 測試中的個人資料新設計";
+"extra.profile_background_enabled.title" = "個人資料背景（更換背景）";
+"extra.profile_background_enabled.detail" = "在「編輯個人資料」中解鎖背景編輯器。重新開啟「編輯個人資料」即可套用。";
+"extra.enable_voice_messages.title" = "啟用語音訊息";
+"extra.enable_voice_messages.detail" = "即使 TikTok 未在您的地區開放此功能，仍強制開啟聊天的語音訊息入口";
+"extra.remove_account_limit.title" = "移除登入帳號數量限制";
+"extra.remove_account_limit.detail" = "繞過 TikTok 同時登入帳號數量的上限";
+
+"extra.show_region_badge.title" = "顯示內容地區標記";
+"extra.show_region_badge.detail" = "在動態影片上顯示小國旗，標示上傳者的地區";
+
+"extra.custom_accent_color.title" = "自訂強調色";
+"extra.custom_accent_color.detail" = "使用下方選擇的顏色作為 App 的主題色，取代 TikTok 預設色";
+
+"extra.pick_accent_color.title" = "選擇強調色";
+"extra.pick_accent_color.detail" = "開啟系統顏色選擇器";
+
+/* Added for the data-driven settings rebuild — new sections + previously-unlocalized rows */
+
+"settings.hide_ads.title" = "隱藏廣告";
+"settings.hide_ads.detail" = "隱藏 App 中的所有廣告";
+"settings.download_button.title" = "下載按鈕";
+"settings.download_button.detail" = "啟用影片的下載按鈕";
+"settings.share_sheet.title" = "分享選單";
+"settings.share_sheet.detail" = "在分享選單中啟用分享選項";
+"settings.remove_watermark.title" = "移除浮水印";
+"settings.remove_watermark.detail" = "移除影片上的 TikTok 浮水印";
+"settings.remove_elements_button.title" = "顯示／隱藏介面按鈕";
+"settings.remove_elements_button.detail" = "顯示或隱藏介面按鈕";
+"settings.stop_play.title" = "停止播放";
+"settings.stop_play.detail" = "自動停止影片播放";
+"settings.auto_play.title" = "自動播放下一部影片";
+"settings.auto_play.detail" = "自動播放下一部影片";
+"settings.show_porgress_bar.title" = "顯示進度條";
+"settings.show_porgress_bar.detail" = "播放影片時顯示進度條";
+"settings.buttons_on_right.title" = "按鈕放在右側";
+"settings.buttons_on_right.detail" = "將下載按鈕和隱藏介面按鈕移到右側";
+"settings.show_username.title" = "顯示使用者名稱";
+"settings.show_username.detail" = "在影片上顯示使用者名稱";
+"settings.disable_unsensitive.title" = "停用敏感內容過濾";
+"settings.disable_unsensitive.detail" = "停用敏感內容過濾";
+"settings.disable_warnings.title" = "停用警告";
+"settings.disable_warnings.detail" = "停用 TikTok 警告";
+"settings.disable_live.title" = "停用直播";
+"settings.disable_live.detail" = "停用直播影片";
+"settings.skip_recommnedations.title" = "略過推薦";
+"settings.skip_recommnedations.detail" = "略過推薦影片";
+"settings.save_profile.title" = "儲存個人資料";
+"settings.save_profile.detail" = "將個人資料內容存到剪貼簿";
+"settings.copy_profile_information.title" = "複製個人資料";
+"settings.copy_profile_information.detail" = "複製個人資料內容";
+"settings.video_like_count.title" = "影片按讚數";
+"settings.video_like_count.detail" = "在影片上顯示按讚數";
+"settings.video_upload_date.title" = "影片上傳日期";
+"settings.video_upload_date.detail" = "顯示影片的上傳日期";
+"settings.like_confirm.title" = "按讚前確認";
+"settings.like_confirm.detail" = "對影片按讚前先確認";
+"settings.like_comment_confirm.title" = "評論按讚前確認";
+"settings.like_comment_confirm.detail" = "對評論按讚前先確認";
+"settings.dislike_comment_confirm.title" = "評論倒讚前確認";
+"settings.dislike_comment_confirm.detail" = "對評論按倒讚前先確認";
+"settings.follow_confirm.title" = "關注前確認";
+"settings.follow_confirm.detail" = "關注使用者前先確認";
+"settings.en_region.title" = "啟用更改地區";
+"settings.en_region.detail" = "啟用更改地區功能";
+"settings.en_livefunc.title" = "直播按鈕動作";
+"settings.en_livefunc.detail" = "更改直播按鈕的預設動作";
+"settings.playback_en.title" = "播放速度";
+"settings.playback_en.detail" = "啟用記住播放速度。";
+"section.privacy" = "隱私與匿名";
+"section.messages" = "訊息";
+"section.media" = "媒體與保險庫";
+"section.appearance" = "外觀";
+"section.feed_content" = "動態內容";
+"section.fake_profile" = "假個人資料";
+"settings.en_fake.title" = "啟用假個人資料";
+"settings.en_fake.detail" = "啟用假的個人資料變更";
+"settings.fake_verify.title" = "假認證標章";
+"settings.fake_verify.detail" = "讓您的帳號看起來已認證";
+"settings.extended_bio.title" = "加長簡介";
+"settings.extended_bio.detail" = "放寬個人資料簡介的字數上限";
+"settings.extended_comment.title" = "加長評論";
+"settings.extended_comment.detail" = "放寬評論的字數上限";
+"settings.upload_hd.title" = "高畫質上傳";
+"settings.upload_hd.detail" = "以高畫質上傳影片";
+"section.security" = "安全性";
+"settings.padlock.title" = "App 鎖定";
+"settings.padlock.detail" = "用密碼鎖定 App";
+"settings.open_in_browser.title" = "一律用 Safari 開啟";
+"settings.open_in_browser.detail" = "一律在 Safari 中開啟連結";
+"settings.debug_logging.title" = "除錯紀錄";
+"settings.debug_logging.detail" = "將 Infinitok 診斷資訊寫入裝置主控台。預設關閉。";
+"settings.export_debug_log.title" = "匯出除錯紀錄";
+"settings.export_debug_log.detail" = "分享除錯紀錄檔";
+"settings.export_debug_log.empty_title" = "尚無紀錄";
+"settings.export_debug_log.empty_message" = "目前還沒有任何紀錄。請先重現問題，再重新匯出。";
+"settings.clear_debug_log.title" = "清除除錯紀錄";
+"settings.clear_debug_log.confirm_title" = "要清除除錯紀錄嗎？";
+"settings.clear_debug_log.confirm_message" = "這會刪除此裝置上的紀錄檔，且無法復原。";
+"common.cancel" = "取消";
+"common.delete" = "刪除";
+"common.ok" = "好";
+"common.retry" = "重試";
+"settings.contributors.title" = "貢獻者";
+"settings.contributors.parse_error" = "無法讀取貢獻者清單，請稍後再試。";
+"settings.contributors.empty" = "找不到貢獻者。";
+"settings.search.placeholder" = "搜尋設定";
+"settings.version_footer" = "Infinitok v%@";
+"settings.app_icon.title" = "App 圖示";
+"settings.app_icon.detail" = "更換 Infinitok 的圖示";
+"settings.app_icon.default_name" = "預設";
+"settings.app_icon.selected" = "已選取";
+"settings.app_icon.tap_to_apply" = "點一下即可套用";
+"settings.app_icon.footer" = "主畫面上的圖示可能需要一點時間才會更新。";
+"settings.app_icon.unsupported" = "此裝置或安裝方式不支援替換圖示。";
+"settings.app_icon.signing_error" = "iOS 拒絕更換圖示。請將裝置完全重新開機後再試一次。如果仍然失敗，代表這種安裝方式可能不允許更換。";
+"settings.hide_ui_button_mode.title" = "隱藏介面按鈕的行為";
+"settings.hide_ui_button_mode.menu" = "每次都詢問";
+"settings.hide_ui_button_mode.this_video" = "僅限此影片";
+"settings.hide_ui_button_mode.all" = "所有影片";
+"extra.ghost_mode.title" = "幽靈模式";
+"extra.ghost_mode.detail" = "選擇幽靈模式要隱藏哪些活動。";
+"ghost.excluded_users" = "排除的使用者";
+"ghost.exclusions.detail" = "當 TikTok 能辨識對象時，這些使用者的已讀回條、限時動態觀看、個人資料瀏覽和輸入中提示會照常運作。";
+"ghost.add_user" = "排除使用者";
+"ghost.add_user.detail" = "輸入數字格式的 TikTok 使用者 ID。啟用「複製個人資料」後，長按個人資料上的文字並選擇「複製使用者 ID」。";
+"ghost.user_id" = "TikTok 使用者 ID";
+"ghost.add" = "新增";
+"ghost.invalid_user_id" = "無效的 TikTok 使用者 ID";
+"ghost.copy_user_id" = "複製使用者 ID";
+"ghost.hide_online_status" = "隱藏上線狀態";
+"ghost.hide_friends_feed_views" = "隱藏好友動態的觀看紀錄";
+"ghost.hide_repost_views" = "隱藏轉發的觀看紀錄";
+"settings.liquid_glass_tab_bar.title" = "啟用 Liquid Glass 分頁列";
+"settings.liquid_glass_tab_bar.detail" = "在支援的裝置上使用 Liquid Glass。變更此設定後請重新啟動 TikTok。";
+"settings.offline_video_picker.title" = "選擇下載數量";
+"settings.offline_video_picker.detail" = "開啟 TikTok 的選擇器，選擇支援的數量，或在可用時選擇自動調整。";
+"settings.offline_video_picker.unavailable" = "無法使用 TikTok 的離線影片選擇器";
+"section.offline_videos" = "離線影片";
+"settings.open_flex.title" = "開啟 FLEX";
+"extra.hide_feed_tabs.title" = "隱藏動態分頁";
+"extra.hide_feed_tabs.detail" = "隱藏動態頂部的「關注中／好友／為您推薦」分頁列。";
+"extra.hide_tab_slot_second.title" = "隱藏好友分頁";
+"extra.hide_tab_slot_second.detail" = "隱藏底部分頁列的「好友」分頁，並重新排列其餘分頁。";
+"extra.hide_tab_slot_last.title" = "隱藏個人資料分頁";
+"extra.hide_tab_slot_last.detail" = "隱藏底部分頁列的「個人資料」分頁，並重新排列其餘分頁。";
+"extra.full_length_comments.title" = "完整顯示評論";
+"extra.full_length_comments.detail" = "完整展開長評論，不再截斷。";
+"extra.font_import.title" = "匯入自訂字型";
+"extra.font_import.detail" = "選擇 .ttf、.otf 或 .ttc 檔案作為 TikTok 的字型。";
+"extra.font_reset.title" = "重設自訂字型";
+"extra.font_reset.detail" = "恢復 TikTok 的預設字型。";
+"extra.delete_all_reposts.title" = "刪除所有轉發";
+"extra.delete_all_reposts.detail" = "移除您轉發過的每一部影片。";
+
+"extra.hide_find_similar.title" = "隱藏「搜尋相似內容」";
+
+"extra.hide_tab_bar_text.title" = "隱藏分頁列文字";
+"extra.hide_tab_bar_text.detail" = "移除分頁列圖示下方的文字標籤。";
+
+"extra.enable_comment_repost.title" = "啟用評論轉發";
+"extra.enable_comment_repost.detail" = "開啟 TikTok 的轉發評論功能。變更後請重新啟動 TikTok。";
+"extra.hide_find_similar.detail" = "移除影片和相片上的「搜尋相似內容」／「搜尋這張圖片」按鈕及購物標籤。";
+
+// CleanIdentity
+"section.clean_identity" = "身分與音樂";
+"clean_identity.video_usernames.title" = "隱藏影片使用者名稱";
+"clean_identity.video_usernames.detail" = "隱藏動態影片上的作者名稱。";
+"clean_identity.all_avatars.title" = "隱藏所有大頭貼與個人資料";
+"clean_identity.all_avatars.detail" = "隱藏所有大頭貼（包括搜尋和熱門直播中的小型大頭貼），以及搜尋／個人資料頁面中的名稱和個人簡介。";
+"clean_identity.music_disc.title" = "隱藏音樂唱片";
+"clean_identity.music_disc.detail" = "隱藏旋轉的音樂唱片和音樂畫面。";
+"clean_identity.comment_usernames.title" = "隱藏評論使用者名稱";
+"clean_identity.comment_usernames.detail" = "隱藏評論者名稱、創作者名稱和 @提及。";

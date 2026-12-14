@@ -50,7 +50,7 @@ Full-screen with a back button and animated open/close. The "Infinitok settings"
 - [BandarHL](https://github.com/BandarHL)
 
 ## Localization
-English, Arabic and Turkish.
+English, Arabic, Turkish and Traditional Chinese (繁體中文).
 
 ## CI: Build & Inject
 `.github/workflows/build-and-inject.yml`, manually triggered. Inputs:
@@ -58,3 +58,13 @@ English, Arabic and Turkish.
 - `upload_to_filebin` — uploads the built `.ipa` to filebin.net.
 - `create_release` — publishes a GitHub Release with the download link.
 - `patch_sideload` — patches the `.ipa` with [ipapatch](https://github.com/asdfzxcvbn/ipapatch) (zxPluginsInject) for sideloading.
+
+## CI: Build IPA（簡易版）
+`.github/workflows/build-ipa.yml`，手動執行（Actions → Build Infinitok IPA → Run workflow）。
+- `ipa_url` — 已解密 TikTok `.ipa` 的直接下載連結（必填）
+- `patch_sideload` — 用 ipapatch 修補成側載版（預設開）
+- `alternate_icons` — 加入替換 App 圖示（預設開）
+- `remove_extensions` — 移除 App 內建擴充功能（預設關）
+- `create_release` — 建立草稿 Release 並附上 IPA 與 .deb（預設關）
+
+完成後在該次執行頁面底部的 **Artifacts** 下載 IPA。
