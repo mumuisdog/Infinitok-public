@@ -46,40 +46,52 @@ jobs:
       SDK_VERSION: ${{ inputs.sdk_version }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq build-essential fakeroot rsync curl perl git libplist-utils zip unzip python3-venv
+          sudo apt-get install -y -qq build-essential fakeroot rsync curl perl git zip unzip xz-utils libplist-utils python3-venv
 
       - name: Cache Theos
         id: theos-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/theos
-          key: theos-${{ runner.os }}-sdk${{ inputs.sdk_version }}-v1
+          key: theos-${{ runner.os }}-sdk${{ inputs.sdk_version }}-v2
 
-      - name: Install Theos
+      - name: Install Theos (manual)
         if: steps.theos-cache.outputs.cache-hit != 'true'
         run: |
-          export THEOS="$HOME/theos"
-          bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
+          set -euxo pipefail
+          rm -rf "$HOME/theos"
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$HOME/theos"
+          mkdir -p "$HOME/theos/toolchain"
+          curl -fL --retry 3 --retry-delay 5 -o /tmp/toolchain.tar.xz \
+            "https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz"
+          tar -xJf /tmp/toolchain.tar.xz -C "$HOME/theos/toolchain/"
+          rm -f /tmp/toolchain.tar.xz
+          ls "$HOME/theos/toolchain/linux/iphone/bin" | head
 
       - name: Fetch iOS SDK
         if: steps.theos-cache.outputs.cache-hit != 'true'
         run: |
+          set -euxo pipefail
+          rm -rf sdks
           git clone -n --depth=1 --filter=tree:0 https://github.com/theos/sdks/ sdks
           cd sdks
           git sparse-checkout set --no-cone "iPhoneOS${SDK_VERSION}.sdk"
           git checkout
+          mkdir -p "$HOME/theos/sdks"
           rm -rf "$HOME/theos/sdks/iPhoneOS${SDK_VERSION}.sdk"
           mv "iPhoneOS${SDK_VERSION}.sdk" "$HOME/theos/sdks/"
           cd .. && rm -rf sdks
+          ls "$HOME/theos/sdks"
 
       - name: Build tweak (.deb, rootful — used for injection)
         run: |
           export THEOS="$HOME/theos"
+          set -eux
           make clean
           make package FINALPACKAGE=1
           mkdir -p out
@@ -98,7 +110,8 @@ jobs:
           python3 -m venv .venv
           . .venv/bin/activate
           pip install -q --upgrade pip
-          pip install -q "https://github.com/asdfzxcvbn/pyzule-rw/archive/main.zip"
+          git clone -q --depth 1 https://github.com/asdfzxcvbn/pyzule-rw.git /tmp/pyzule-rw
+          pip install -q /tmp/pyzule-rw
 
       - name: Inject tweak into IPA
         run: |
@@ -146,7 +159,7 @@ jobs:
           echo "### ✅ IPA 完成：\`$NAME\`" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload IPA artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ env.IPA_NAME }}
           path: ${{ env.IPA_NAME }}
@@ -155,7 +168,7 @@ jobs:
           if-no-files-found: error
 
       - name: Upload .deb artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: infinitok-deb
           path: out/*.deb
