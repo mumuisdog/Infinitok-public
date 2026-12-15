@@ -847,8 +847,8 @@ static NSArray<InfinitokSettingsSection *> *InfinitokBuildSettingsSections(void)
             row.type = InfinitokSettingsRowTypeText;
             row.defaultsKey = @"follower_count";
             row.textFieldTag = 2;
-            row.staticTitle = @"Follower:";
-            row.placeholder = @"Enter follower count";
+            row.staticTitle = IKLocalize(@"ui.fake.follower");
+            row.placeholder = IKLocalize(@"ui.fake.follower_placeholder");
             [rows addObject:row];
         }
         {
@@ -856,8 +856,8 @@ static NSArray<InfinitokSettingsSection *> *InfinitokBuildSettingsSections(void)
             row.type = InfinitokSettingsRowTypeText;
             row.defaultsKey = @"following_count";
             row.textFieldTag = 1;
-            row.staticTitle = @"Following:";
-            row.placeholder = @"Enter following count";
+            row.staticTitle = IKLocalize(@"ui.fake.following");
+            row.placeholder = IKLocalize(@"ui.fake.following_placeholder");
             [rows addObject:row];
         }
         {
@@ -865,8 +865,8 @@ static NSArray<InfinitokSettingsSection *> *InfinitokBuildSettingsSections(void)
             row.type = InfinitokSettingsRowTypeText;
             row.defaultsKey = @"like_count";
             row.textFieldTag = 3;
-            row.staticTitle = @"Likes:";
-            row.placeholder = @"Enter like count";
+            row.staticTitle = IKLocalize(@"ui.fake.likes");
+            row.placeholder = IKLocalize(@"ui.fake.likes_placeholder");
             [rows addObject:row];
         }
         {
@@ -1252,16 +1252,16 @@ static NSArray<InfinitokSettingsSection *> *InfinitokBuildSettingsSections(void)
         case InfinitokSettingsRowTypeRegionNav: {
             NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
             UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:nil];
-            cell.textLabel.text = @"Regions";
+            cell.textLabel.text = IKLocalize(@"ui.region.title");
             NSDictionary *selectedRegion = [defaults dictionaryForKey:@"region"];
-            cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", selectedRegion[@"area"]];
+            cell.detailTextLabel.text = selectedRegion ? InfinitokLocalizedRegionDisplay(selectedRegion) : nil;
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             return cell;
         }
 
         case InfinitokSettingsRowTypeResetRegion: {
             UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
-            cell.textLabel.text = @"Reset Region";
+            cell.textLabel.text = IKLocalize(@"ui.region.reset");
             cell.textLabel.textColor = [UIColor systemRedColor];
             cell.textLabel.textAlignment = NSTextAlignmentCenter;
             return cell;
@@ -1270,9 +1270,9 @@ static NSArray<InfinitokSettingsSection *> *InfinitokBuildSettingsSections(void)
         case InfinitokSettingsRowTypeLiveActionNav: {
             NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
             UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:nil];
-            cell.textLabel.text = @"Actions";
+            cell.textLabel.text = IKLocalize(@"ui.live_action.row");
             NSString *selectedLiveAction = [defaults valueForKey:@"live_action"];
-            NSArray *liveFuncTitles = @[@"Default", @"Infinitok Settings", @"Playback Speed"];
+            NSArray *liveFuncTitles = @[IKLocalize(@"ui.live_action.default"), IKLocalize(@"ui.live_action.settings"), IKLocalize(@"ui.live_action.playback_speed")];
             if (selectedLiveAction != nil) {
                 cell.detailTextLabel.text = [NSString stringWithFormat:@"%@", [liveFuncTitles objectAtIndex:[selectedLiveAction integerValue]]];
             }
@@ -1283,7 +1283,7 @@ static NSArray<InfinitokSettingsSection *> *InfinitokBuildSettingsSections(void)
         case InfinitokSettingsRowTypePlaybackSpeedNav: {
             NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
             UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:nil];
-            cell.textLabel.text = @"Speeds";
+            cell.textLabel.text = IKLocalize(@"ui.speed.row");
             NSString *selectedSpeed = [defaults valueForKey:@"playback_speed"];
             if (selectedSpeed != nil) {
                 cell.detailTextLabel.text = [NSString stringWithFormat:@"%@ x", selectedSpeed];
@@ -1329,7 +1329,7 @@ static NSArray<InfinitokSettingsSection *> *InfinitokBuildSettingsSections(void)
             UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:nil];
             cell.textLabel.text = @"Mod4";
             cell.textLabel.textColor = [UIColor systemBlueColor];
-            cell.detailTextLabel.text = @"Github Page";
+            cell.detailTextLabel.text = IKLocalize(@"ui.developer.github");
             cell.imageView.image = [UIImage systemImageNamed:@"link"];
             cell.detailTextLabel.textColor = [UIColor systemGrayColor];
             return cell;

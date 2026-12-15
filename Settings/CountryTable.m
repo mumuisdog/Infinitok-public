@@ -1,3 +1,4 @@
+#import "Localization.h"
 #import "CountryTable.h"
 #import "../InfinitokLog.h"
 
@@ -16,7 +17,7 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"Regions";
+    self.title = IKLocalize(@"ui.region.title");
     self.view.backgroundColor = [UIColor systemBackgroundColor];
 
     if (@available(iOS 13.0, *)) {
@@ -103,7 +104,7 @@
     }
     cell.backgroundColor = [UIColor systemBackgroundColor];
 
-    cell.textLabel.text = self.regionTitles[indexPath.row];
+    cell.textLabel.text = indexPath.row < (NSInteger)self.regionCodes.count ? InfinitokLocalizedRegionDisplay(self.regionCodes[indexPath.row]) : self.regionTitles[indexPath.row];
 
     return cell;
 }

@@ -1,3 +1,4 @@
+#import "Localization.h"
 #import "LiveActions.h"
 
 @interface LiveActions () <UITableViewDelegate, UITableViewDataSource>
@@ -12,7 +13,7 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"Live Button Actions";
+    self.title = IKLocalize(@"ui.live_action.title");
     self.view.backgroundColor = [UIColor systemBackgroundColor];
 
     if (@available(iOS 13.0, *)) {
@@ -26,7 +27,7 @@
         self.navigationController.navigationBar.compactAppearance = appearance;
     }
 
-    self.liveFuncTitles = @[@"Default", @"Infinitok Settings", @"Playback Speed"];
+    self.liveFuncTitles = @[IKLocalize(@"ui.live_action.default"), IKLocalize(@"ui.live_action.settings"), IKLocalize(@"ui.live_action.playback_speed")];
     self.liveFuncValues = @[@0, @1, @2];
     self.tableView = [[UITableView alloc] initWithFrame:self.view.bounds style:UITableViewStylePlain];
     self.tableView.backgroundColor = [UIColor systemBackgroundColor];
@@ -66,9 +67,9 @@
     [defaults setValue:self.liveFuncValues[indexPath.row] forKey:@"live_action"];
     [defaults synchronize];
 
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Live Option Selected" message:[NSString stringWithFormat:@"You selected: %@", self.liveFuncTitles[indexPath.row]]
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:IKLocalize(@"ui.live_action.selected_title") message:[NSString stringWithFormat:IKLocalize(@"ui.selected_value"), self.liveFuncTitles[indexPath.row]]
                                                             preferredStyle:UIAlertControllerStyleAlert];
-    UIAlertAction *okAction = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil];
+    UIAlertAction *okAction = [UIAlertAction actionWithTitle:IKLocalize(@"common.ok") style:UIAlertActionStyleDefault handler:nil];
     [alert addAction:okAction];
     [self presentViewController:alert animated:YES completion:nil];
     [[NSNotificationCenter defaultCenter] postNotificationName:@"RegionSelectedNotification"

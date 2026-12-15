@@ -684,3 +684,28 @@ NSString *InfinitokLocalizedString(NSString *key) {
 
     return key;
 }
+
+NSString *InfinitokLocalizedRegionDisplay(NSDictionary *region) {
+    if (![region isKindOfClass:[NSDictionary class]]) {
+        return @"";
+    }
+    NSString *area = [region[@"area"] isKindOfClass:[NSString class]] ? region[@"area"] : @"";
+    NSString *code = [region[@"code"] isKindOfClass:[NSString class]] ? [region[@"code"] uppercaseString] : nil;
+    if (code.length != 2) {
+        return area;
+    }
+    NSString *language = [NSLocale preferredLanguages].firstObject ?: @"en";
+    NSLocale *locale = [NSLocale localeWithLocaleIdentifier:language];
+    NSString *name = [locale localizedStringForCountryCode:code];
+    if (name.length == 0) {
+        return area;
+    }
+    unichar a = [code characterAtIndex:0], b = [code characterAtIndex:1];
+    if (a < 'A' || a > 'Z' || b < 'A' || b > 'Z') {
+        return name;
+    }
+    uint32_t base = 0x1F1E6;
+    uint32_t cps[2] = { base + (a - 'A'), base + (b - 'A') };
+    NSString *flag = [[NSString alloc] initWithBytes:cps length:sizeof(cps) encoding:NSUTF32LittleEndianStringEncoding];
+    return flag.length ? [NSString stringWithFormat:@"%@ %@", name, flag] : name;
+}

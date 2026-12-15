@@ -1,3 +1,4 @@
+#import "Localization.h"
 
 #import "PlaybackSpeed.h"
 
@@ -24,7 +25,7 @@
     }
 
     self.speeds = @[@0.25, @0.5, @1.0, @1.25, @1.5, @2.0];
-    self.title = @"Select Speed";
+    self.title = IKLocalize(@"ui.speed.title");
     self.staticTable = [[UITableView alloc] initWithFrame:CGRectZero];
     self.staticTable.translatesAutoresizingMaskIntoConstraints = NO;
     [self.staticTable registerClass:[UITableViewCell class] forCellReuseIdentifier:@"CellIdentifier"];
@@ -58,9 +59,9 @@
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     [defaults setValue:selectedSpeed forKey:@"playback_speed"];
     [defaults synchronize];
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Live Option Selected" message:[NSString stringWithFormat:@"You selected: %@", selectedSpeed]
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:IKLocalize(@"ui.speed.selected_title") message:[NSString stringWithFormat:IKLocalize(@"ui.selected_value"), selectedSpeed]
                                                             preferredStyle:UIAlertControllerStyleAlert];
-    UIAlertAction *okAction = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil];
+    UIAlertAction *okAction = [UIAlertAction actionWithTitle:IKLocalize(@"common.ok") style:UIAlertActionStyleDefault handler:nil];
     [alert addAction:okAction];
     [self presentViewController:alert animated:YES completion:nil];
     [[NSNotificationCenter defaultCenter] postNotificationName:@"RegionSelectedNotification"

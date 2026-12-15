@@ -44,7 +44,7 @@ static void InfinitokDownloadHDVideo(id caller, AWEAwemeBaseViewController *root
     }
 
     JGProgressHUD *hud = [JGProgressHUD progressHUDWithStyle:JGProgressHUDStyleDark];
-    hud.textLabel.text = @"Fetching HD link";
+    hud.textLabel.text = IKLocalize(@"ui.hud.fetching_hd");
     [caller setHud:hud];
     [hud showInView:topMostController().view];
 
@@ -62,14 +62,14 @@ static void InfinitokDownloadHDVideo(id caller, AWEAwemeBaseViewController *root
             }
             if (!hdURL) {
                 [hud dismissAnimated:true];
-                UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"HD Download Failed"
-                                                                                message:@"Couldn't get an HD link from tikwm right now. Try again later, or use the regular Download option."
+                UIAlertController *alert = [UIAlertController alertControllerWithTitle:IKLocalize(@"ui.hd_failed.title")
+                                                                                message:IKLocalize(@"ui.hd_failed.message")
                                                                          preferredStyle:UIAlertControllerStyleAlert];
-                [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
+                [alert addAction:[UIAlertAction actionWithTitle:IKLocalize(@"common.ok") style:UIAlertActionStyleDefault handler:nil]];
                 [topMostController() presentViewController:alert animated:true completion:nil];
                 return;
             }
-            hud.textLabel.text = @"Downloading";
+            hud.textLabel.text = IKLocalize(@"ui.hud.downloading");
             BHDownload *dwManager = [[BHDownload alloc] init];
             [dwManager setDelegate:caller];
             [dwManager downloadFileWithURL:hdURL];
@@ -133,11 +133,11 @@ static void showConfirmationWithCancel(void (^okHandler)(void), void (^cancelHan
         sInfinitokAlertWindow = w;
         [w makeKeyAndVisible];
         void (^done)(void) = ^{ sInfinitokAlertWindow.hidden = YES; sInfinitokAlertWindow = nil; };
-        UIAlertController *a = [UIAlertController alertControllerWithTitle:@"Infinitok" message:@"Are you sure?" preferredStyle:UIAlertControllerStyleAlert];
-        [a addAction:[UIAlertAction actionWithTitle:@"No" style:UIAlertActionStyleCancel handler:^(UIAlertAction *x) {
+        UIAlertController *a = [UIAlertController alertControllerWithTitle:@"Infinitok" message:IKLocalize(@"ui.confirm.are_you_sure") preferredStyle:UIAlertControllerStyleAlert];
+        [a addAction:[UIAlertAction actionWithTitle:IKLocalize(@"common.no") style:UIAlertActionStyleCancel handler:^(UIAlertAction *x) {
             done(); if (cancelHandler) cancelHandler();
         }]];
-        [a addAction:[UIAlertAction actionWithTitle:@"Yes" style:UIAlertActionStyleDefault handler:^(UIAlertAction *x) {
+        [a addAction:[UIAlertAction actionWithTitle:IKLocalize(@"common.yes") style:UIAlertActionStyleDefault handler:^(UIAlertAction *x) {
             done(); if (okHandler) okHandler();
         }]];
         [w.rootViewController presentViewController:a animated:YES completion:nil];
@@ -162,8 +162,8 @@ static BOOL InfinitokAskSync(NSString *msg) {
     [w makeKeyAndVisible];
     __block int decision = 0;
     UIAlertController *a = [UIAlertController alertControllerWithTitle:@"Infinitok" message:msg preferredStyle:UIAlertControllerStyleAlert];
-    [a addAction:[UIAlertAction actionWithTitle:@"No" style:UIAlertActionStyleCancel handler:^(UIAlertAction *x) { decision = 2; }]];
-    [a addAction:[UIAlertAction actionWithTitle:@"Yes" style:UIAlertActionStyleDefault handler:^(UIAlertAction *x) { decision = 1; }]];
+    [a addAction:[UIAlertAction actionWithTitle:IKLocalize(@"common.no") style:UIAlertActionStyleCancel handler:^(UIAlertAction *x) { decision = 2; }]];
+    [a addAction:[UIAlertAction actionWithTitle:IKLocalize(@"common.yes") style:UIAlertActionStyleDefault handler:^(UIAlertAction *x) { decision = 1; }]];
     [w.rootViewController presentViewController:a animated:YES completion:nil];
     while (decision == 0) [[NSRunLoop currentRunLoop] runMode:NSDefaultRunLoopMode beforeDate:[NSDate dateWithTimeIntervalSinceNow:0.05]];
     w.hidden = YES;
@@ -174,7 +174,7 @@ static BOOL InfinitokRepostCancelled(const char *origin) {
     if (![BHIManager confirmRepost]) return NO;
     if (CFAbsoluteTimeGetCurrent() < sInfinitokRepostBypassUntil) return NO;
     ITDebug("repost", @"%s fired — asking", origin);
-    BOOL ok = InfinitokAskSync(@"Are you sure you want to repost?");
+    BOOL ok = InfinitokAskSync(IKLocalize(@"ui.confirm.repost"));
     ITDebug("repost", @"%s answer=%@", origin, ok ? @"yes" : @"no");
     if (ok) sInfinitokRepostBypassUntil = CFAbsoluteTimeGetCurrent() + 6.0;
     return !ok;
@@ -229,7 +229,7 @@ static IMP InfinitokReplaceInstance(Class cls, SEL sel, id block);
 @implementation InfinitokVaultViewController
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"Media Vault";
+    self.title = IKLocalize(@"ui.media_vault.title");
     [self.tableView registerClass:[UITableViewCell class] forCellReuseIdentifier:@"cell"];
     [self reloadItems];
 }
@@ -505,13 +505,13 @@ static void InfinitokAddStoryDownloadButton(UIViewController *controller) {
         NSString *fileExtension = nil;
         NSURL *downloadableURL = InfinitokStoryDownloadURL(strongController, &fileExtension);
         if (!downloadableURL) {
-            [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:@"No story download URL found." image:nil actionButtonTitle:@"OK" cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
+            [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:IKLocalize(@"ui.story.no_url") image:nil actionButtonTitle:IKLocalize(@"common.ok") cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
             return;
         }
 
         BHDownload *dwManager = [[BHDownload alloc] init];
         JGProgressHUD *hud = [JGProgressHUD progressHUDWithStyle:JGProgressHUDStyleDark];
-        hud.textLabel.text = @"Downloading";
+        hud.textLabel.text = IKLocalize(@"ui.hud.downloading");
         [hud showInView:topMostController().view];
 
         InfinitokDownloadHandler *handler = [InfinitokDownloadHandler new];
@@ -609,7 +609,7 @@ static void InfinitokAddStoryViewCountLabelAttempt(UIViewController *controller,
             for (id s in stories) {
                 NSNumber *n = countOf(s);
                 BOOL isCurrent = (s == current) || ((NSInteger)i == playing && current == nil);
-                [lines addObject:[NSString stringWithFormat:@"%@Story %lu: %@ views", @"", (unsigned long)(i + 1), n ?: @"–"]];
+                [lines addObject:[NSString stringWithFormat:IKLocalize(@"ui.story.views_line"), @"", (unsigned long)(i + 1), n ?: @"–"]];
                 i++;
             }
             text = [lines componentsJoinedByString:@"\n"];
@@ -995,7 +995,7 @@ static BOOL InfinitokViewBelongsToOwnSettingsUI(UIView *view) {
         NSNumber *userVideoCount = [user visibleVideosCount];
         if (userVideoCount){
             UILabel *userVideoCountLabel = [[UILabel alloc] initWithFrame:CGRectMake(0,2,100,20.5)];
-            userVideoCountLabel.text = [NSString stringWithFormat:@"Video Count: %@", userVideoCount];
+            userVideoCountLabel.text = [NSString stringWithFormat:IKLocalize(@"ui.profile.video_count"), userVideoCount];
             userVideoCountLabel.font = [UIFont systemFontOfSize:9.0];
             [self addSubview:userVideoCountLabel];
         }
@@ -1113,7 +1113,7 @@ extern void CleanIdentityRefreshGlobalAvatar(UIView *view);
     ITDebug("save-media", @"BDImageView long-press — bd_baseImage=%@ (class=%@)", image ? @"present" : @"nil", NSStringFromClass([self class]));
     if (!image) {
 
-        [%c(AWEUIAlertView) showAlertWithTitle:@"Can't Save" description:@"This item isn't a plain image yet (it may be animated or still loading), so it can't be saved this way." image:nil actionButtonTitle:@"OK" cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
+        [%c(AWEUIAlertView) showAlertWithTitle:IKLocalize(@"ui.save.cant_title") description:IKLocalize(@"ui.save.cant_message") image:nil actionButtonTitle:IKLocalize(@"common.ok") cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
         return;
     }
     NSData *animData = InfinitokAnimatedDataForView(self, image);
@@ -1128,7 +1128,7 @@ extern void CleanIdentityRefreshGlobalAvatar(UIView *view);
         CFRelease(dst);
     }
     ITLog("save-media", @"animated data=%@ gif=%lu", animData ? @"yes" : @"no", (unsigned long)gifData.length);
-    [%c(AWEUIAlertView) showAlertWithTitle:(gifData ? @"Save animation" : @"Save image") description:(gifData ? @"Do you want to save this animated image as a GIF" : @"Do you want to save this image") image:nil actionButtonTitle:@"Yes" cancelButtonTitle:@"No" actionBlock:^{
+    [%c(AWEUIAlertView) showAlertWithTitle:(gifData ? IKLocalize(@"ui.save.animation_title") : IKLocalize(@"ui.save.image_title")) description:(gifData ? IKLocalize(@"ui.save.animation_message") : IKLocalize(@"ui.save.image_message")) image:nil actionButtonTitle:IKLocalize(@"common.yes") cancelButtonTitle:IKLocalize(@"common.no") actionBlock:^{
         if (gifData) { InfinitokSaveGIFData(gifData, ^(BOOL ok) { if (!ok) UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil); }); return; }
         UIImageWriteToSavedPhotosAlbum(image, self, @selector(image:didFinishSavingWithError:contextInfo:), nil);
   } cancelBlock:^{}];
@@ -1189,7 +1189,7 @@ extern void CleanIdentityRefreshGlobalAvatar(UIView *view);
 
     UIAlertController *sheet = [UIAlertController alertControllerWithTitle:nil message:nil preferredStyle:UIAlertControllerStyleActionSheet];
 
-    [sheet addAction:[UIAlertAction actionWithTitle:@"Copy" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+    [sheet addAction:[UIAlertAction actionWithTitle:IKLocalize(@"ui.copy") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         [[UIPasteboard generalPasteboard] setString:copyText];
     }]];
 
@@ -1208,12 +1208,12 @@ extern void CleanIdentityRefreshGlobalAvatar(UIView *view);
     }
 
     if ([BHIManager translateComments]) {
-        [sheet addAction:[UIAlertAction actionWithTitle:@"Translate" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        [sheet addAction:[UIAlertAction actionWithTitle:IKLocalize(@"ui.translate") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
             [self infinitokTranslateInPlace:originalText];
         }]];
     }
 
-    [sheet addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [sheet addAction:[UIAlertAction actionWithTitle:IKLocalize(@"common.cancel") style:UIAlertActionStyleCancel handler:nil]];
 
     sheet.popoverPresentationController.sourceView = self;
     sheet.popoverPresentationController.sourceRect = self.bounds;
@@ -1321,8 +1321,8 @@ static void InfinitokFetchTranslation(NSString *originalText, void (^completion)
     TTKSettingsBaseCellPlugin *InfinitokSettingsPluginCell = [[%c(TTKSettingsBaseCellPlugin) alloc] initWithPluginContext:self.context];
 
     AWESettingItemModel *InfinitokSettingsItemModel = [[%c(AWESettingItemModel) alloc] initWithIdentifier:@"infinitok_settings"];
-    [InfinitokSettingsItemModel setTitle:@"Infinitok settings"];
-    [InfinitokSettingsItemModel setDetail:@"Infinitok settings"];
+    [InfinitokSettingsItemModel setTitle:IKLocalize(@"ui.tiktok_settings_row")];
+    [InfinitokSettingsItemModel setDetail:IKLocalize(@"ui.tiktok_settings_row")];
     UIImage *grayGearIcon = [[UIImage systemImageNamed:@"infinity"] imageWithTintColor:[UIColor systemGrayColor] renderingMode:UIImageRenderingModeAlwaysOriginal];
     [InfinitokSettingsItemModel setIconImage:grayGearIcon];
     [InfinitokSettingsItemModel setType:99];
@@ -3194,7 +3194,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
     if (photos.count > 0) {
         NSMutableArray <UIAction *> *photosActions = [NSMutableArray array];
         for (int i = 0; i < (int)photos.count; i++) {
-            NSString *title = [NSString stringWithFormat:@"Download Photo %d", i + 1];
+            NSString *title = [NSString stringWithFormat:IKLocalize(@"ui.menu.download_photo_n"), i + 1];
             UIAction *action = [UIAction actionWithTitle:title
                                                    image:[UIImage systemImageNamed:@"photo.fill"]
                                               identifier:nil
@@ -3203,35 +3203,35 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
             }];
             [photosActions addObject:action];
         }
-        UIAction *allPhotosAction = [UIAction actionWithTitle:@"Download All Photos"
+        UIAction *allPhotosAction = [UIAction actionWithTitle:IKLocalize(@"ui.menu.download_all_photos")
                                                 image:[UIImage systemImageNamed:@"photo.fill"]
                                            identifier:nil
                                               handler:^(__kindof UIAction * _Nonnull action) {
                                                 [cell downloadPhotos:rootVC];
         }];
         [photosActions addObject:allPhotosAction];
-        [sections addObject:[UIMenu menuWithTitle:@"Download Photos Menu" children:photosActions]];
+        [sections addObject:[UIMenu menuWithTitle:IKLocalize(@"ui.menu.download_photos") children:photosActions]];
     }
-    UIAction *musicAction = [UIAction actionWithTitle:@"Download Music"
+    UIAction *musicAction = [UIAction actionWithTitle:IKLocalize(@"ui.menu.download_music")
                                             image:[UIImage systemImageNamed:@"music.note"]
                                        identifier:nil
                                           handler:^(__kindof UIAction * _Nonnull action) {
                                             [cell downloadMusic:rootVC];
     }];
-    UIAction *copyMusicAction = [UIAction actionWithTitle:@"Copy Music link"
+    UIAction *copyMusicAction = [UIAction actionWithTitle:IKLocalize(@"ui.menu.copy_music_link")
                                             image:[UIImage systemImageNamed:@"link"]
                                        identifier:nil
                                           handler:^(__kindof UIAction * _Nonnull action) {
                                             [cell copyMusic:rootVC];
     }];
-    UIAction *copyDescAction = [UIAction actionWithTitle:@"Copy Decription"
+    UIAction *copyDescAction = [UIAction actionWithTitle:IKLocalize(@"ui.menu.copy_description")
                                             image:[UIImage systemImageNamed:@"note.text"]
                                        identifier:nil
                                           handler:^(__kindof UIAction * _Nonnull action) {
                                             [cell copyDecription:rootVC];
     }];
-    [sections addObject:[UIMenu menuWithTitle:@"Downloads Menu" children:@[musicAction]]];
-    [sections addObject:[UIMenu menuWithTitle:@"Copy Menu" children:@[copyMusicAction, copyDescAction]]];
+    [sections addObject:[UIMenu menuWithTitle:IKLocalize(@"ui.menu.downloads") children:@[musicAction]]];
+    [sections addObject:[UIMenu menuWithTitle:IKLocalize(@"ui.menu.copy") children:@[copyMusicAction, copyDescAction]]];
     return [UIMenu menuWithTitle:@"" children:sections];
 }
 
@@ -3300,7 +3300,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         [dwManager downloadFileWithURL:downloadableURL];
         [dwManager setDelegate:self];
         self.hud = [JGProgressHUD progressHUDWithStyle:JGProgressHUDStyleDark];
-        self.hud.textLabel.text = @"Downloading";
+        self.hud.textLabel.text = IKLocalize(@"ui.hud.downloading");
         [self.hud showInView:topMostController().view];
     }
 }
@@ -3319,7 +3319,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         [dwManager downloadFileWithURL:downloadableURL];
         [dwManager setDelegate:self];
         self.hud = [JGProgressHUD progressHUDWithStyle:JGProgressHUDStyleDark];
-        self.hud.textLabel.text = @"Downloading";
+        self.hud.textLabel.text = IKLocalize(@"ui.hud.downloading");
         [self.hud showInView:topMostController().view];
     }
 }
@@ -3346,7 +3346,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
     [dwManager setDelegate:self];
     [dwManager downloadFiles:fileURLs];
     self.hud = [JGProgressHUD progressHUDWithStyle:JGProgressHUDStyleDark];
-    self.hud.textLabel.text = @"Downloading";
+    self.hud.textLabel.text = IKLocalize(@"ui.hud.downloading");
     [self.hud showInView:topMostController().view];
 
 }
@@ -3360,7 +3360,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         [dwManager downloadFileWithURL:downloadableURL];
         [dwManager setDelegate:self];
         self.hud = [JGProgressHUD progressHUDWithStyle:JGProgressHUDStyleDark];
-        self.hud.textLabel.text = @"Downloading";
+        self.hud.textLabel.text = IKLocalize(@"ui.hud.downloading");
         [self.hud showInView:topMostController().view];
     }
 }
@@ -3370,7 +3370,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
         pasteboard.string = [downloadableURL absoluteString];
     } else {
-        [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:@"Could Not Copy Music." image:nil actionButtonTitle:@"OK" cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
+        [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:IKLocalize(@"ui.music.copy_failed") image:nil actionButtonTitle:IKLocalize(@"common.ok") cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
     }
 }
 %new - (void)copyVideo:(AWEAwemeBaseViewController *)rootVC {
@@ -3379,7 +3379,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
         pasteboard.string = [downloadableURL absoluteString];
     } else {
-        [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:@"The video dosen't have music to download." image:nil actionButtonTitle:@"OK" cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
+        [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:IKLocalize(@"ui.music.none") image:nil actionButtonTitle:IKLocalize(@"common.ok") cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
     }
 }
 %new - (void)copyDecription:(AWEAwemeBaseViewController *)rootVC {
@@ -3388,7 +3388,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
         pasteboard.string = video_description;
     } else {
-        [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:@"The video dosen't have music to download." image:nil actionButtonTitle:@"OK" cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
+        [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:IKLocalize(@"ui.music.none") image:nil actionButtonTitle:IKLocalize(@"common.ok") cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
     }
 }
 %new - (void) downloadButtonHandler:(UIButton *)sender {
@@ -3402,45 +3402,45 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
             return;
         }
 
-         UIAction *action1 = [UIAction actionWithTitle:@"Download Video"
+         UIAction *action1 = [UIAction actionWithTitle:IKLocalize(@"ui.menu.download_video")
                                             image:[UIImage systemImageNamed:@"film"]
                                        identifier:nil
                                           handler:^(__kindof UIAction * _Nonnull action) {
                                             [self downloadVideo:rootVC];
     }];
-        UIAction *action0 = [UIAction actionWithTitle:@"Download HD Video"
+        UIAction *action0 = [UIAction actionWithTitle:IKLocalize(@"ui.menu.download_hd_video")
                                             image:[UIImage systemImageNamed:@"film"]
                                        identifier:nil
                                           handler:^(__kindof UIAction * _Nonnull action) {
                                             [self downloadHDVideo:rootVC];
     }];
-    UIAction *action2 = [UIAction actionWithTitle:@"Download Music"
+    UIAction *action2 = [UIAction actionWithTitle:IKLocalize(@"ui.menu.download_music")
                                             image:[UIImage systemImageNamed:@"music.note"]
                                        identifier:nil
                                           handler:^(__kindof UIAction * _Nonnull action) {
                                             [self downloadMusic:rootVC];
     }];
-    UIAction *action3 = [UIAction actionWithTitle:@"Copy Music link"
+    UIAction *action3 = [UIAction actionWithTitle:IKLocalize(@"ui.menu.copy_music_link")
                                             image:[UIImage systemImageNamed:@"link"]
                                        identifier:nil
                                           handler:^(__kindof UIAction * _Nonnull action) {
                                             [self copyMusic:rootVC];
     }];
-    UIAction *action4 = [UIAction actionWithTitle:@"Copy Video link"
+    UIAction *action4 = [UIAction actionWithTitle:IKLocalize(@"ui.menu.copy_video_link")
                                             image:[UIImage systemImageNamed:@"link"]
                                        identifier:nil
                                           handler:^(__kindof UIAction * _Nonnull action) {
                                             [self copyVideo:rootVC];
     }];
-    UIAction *action5 = [UIAction actionWithTitle:@"Copy Decription"
+    UIAction *action5 = [UIAction actionWithTitle:IKLocalize(@"ui.menu.copy_description")
                                             image:[UIImage systemImageNamed:@"note.text"]
                                        identifier:nil
                                           handler:^(__kindof UIAction * _Nonnull action) {
                                             [self copyDecription:rootVC];
     }];
-    UIMenu *downloadMenu = [UIMenu menuWithTitle:@"Downloads Menu"
+    UIMenu *downloadMenu = [UIMenu menuWithTitle:IKLocalize(@"ui.menu.downloads")
                                         children:@[action1, action0,action2]];
-    UIMenu *copyMenu = [UIMenu menuWithTitle:@"Copy Menu"
+    UIMenu *copyMenu = [UIMenu menuWithTitle:IKLocalize(@"ui.menu.copy")
                                         children:@[action3, action4, action5]];
     UIMenu *mainMenu = [UIMenu menuWithTitle:@"" children:@[downloadMenu, copyMenu]];
     [sender setMenu:mainMenu];
@@ -3529,8 +3529,8 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         return;
     }
 
-    NSString *thisVideoTitle = currentlyHidden ? @"Show for This Video" : @"Hide for This Video";
-    NSString *allVideosTitle = currentlyHidden ? @"Show for All Videos" : @"Hide for All Videos";
+    NSString *thisVideoTitle = currentlyHidden ? IKLocalize(@"ui.hide_ui.show_this") : IKLocalize(@"ui.hide_ui.hide_this");
+    NSString *allVideosTitle = currentlyHidden ? IKLocalize(@"ui.hide_ui.show_all") : IKLocalize(@"ui.hide_ui.hide_all");
 
     UIAlertController *sheet = [UIAlertController alertControllerWithTitle:nil message:nil preferredStyle:UIAlertControllerStyleActionSheet];
 
@@ -3542,7 +3542,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         [[NSUserDefaults standardUserDefaults] setBool:!currentlyHidden forKey:@"hide_elements_globally"];
         [weakSelf setElementsHiddenState:!currentlyHidden sender:sender];
     }]];
-    [sheet addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [sheet addAction:[UIAlertAction actionWithTitle:IKLocalize(@"common.cancel") style:UIAlertActionStyleCancel handler:nil]];
 
     if (is_iPad()) {
         sheet.popoverPresentationController.sourceView = sender;
@@ -3571,7 +3571,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
     if (error) {
         [self.hud dismiss];
         if (error.code != 999) {
-            [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:@"Download failed. Please try again." image:nil actionButtonTitle:@"OK" cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
+            [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:IKLocalize(@"ui.download.failed") image:nil actionButtonTitle:IKLocalize(@"common.ok") cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
         }
     }
 }
@@ -3580,7 +3580,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
     self.progressView.progress = progress;
     self.hud.detailTextLabel.text = [BHIManager getDownloadingPersent:progress];
     self.hud.tapOutsideBlock = ^(JGProgressHUD * _Nonnull HUD) {
-        self.hud.textLabel.text = @"Backgrounding ✌️";
+        self.hud.textLabel.text = IKLocalize(@"ui.hud.backgrounding");
         [self.hud dismissAfterDelay:0.4];
     };
 }
@@ -3605,7 +3605,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
     if (error) {
         [self.hud dismiss];
         if (error.code != 999) {
-            [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:@"Download failed. Please try again." image:nil actionButtonTitle:@"OK" cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
+            [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:IKLocalize(@"ui.download.failed") image:nil actionButtonTitle:IKLocalize(@"common.ok") cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
         }
     }
 }
@@ -3676,7 +3676,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         [dwManager downloadFileWithURL:downloadableURL];
         [dwManager setDelegate:self];
         self.hud = [JGProgressHUD progressHUDWithStyle:JGProgressHUDStyleDark];
-        self.hud.textLabel.text = @"Downloading";
+        self.hud.textLabel.text = IKLocalize(@"ui.hud.downloading");
         [self.hud showInView:topMostController().view];
     }
 }
@@ -3690,7 +3690,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         [dwManager downloadFileWithURL:downloadableURL];
         [dwManager setDelegate:self];
         self.hud = [JGProgressHUD progressHUDWithStyle:JGProgressHUDStyleDark];
-        self.hud.textLabel.text = @"Downloading";
+        self.hud.textLabel.text = IKLocalize(@"ui.hud.downloading");
         [self.hud showInView:topMostController().view];
     }
 }
@@ -3709,7 +3709,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         [dwManager downloadFileWithURL:downloadableURL];
         [dwManager setDelegate:self];
         self.hud = [JGProgressHUD progressHUDWithStyle:JGProgressHUDStyleDark];
-        self.hud.textLabel.text = @"Downloading";
+        self.hud.textLabel.text = IKLocalize(@"ui.hud.downloading");
         [self.hud showInView:topMostController().view];
     }
 }
@@ -3734,7 +3734,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
     [dwManager setDelegate:self];
     [dwManager downloadFiles:fileURLs];
     self.hud = [JGProgressHUD progressHUDWithStyle:JGProgressHUDStyleDark];
-    self.hud.textLabel.text = @"Downloading";
+    self.hud.textLabel.text = IKLocalize(@"ui.hud.downloading");
     [self.hud showInView:topMostController().view];
 }
 %new - (void)copyMusic:(AWEAwemeBaseViewController *)rootVC {
@@ -3743,7 +3743,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
         pasteboard.string = [downloadableURL absoluteString];
     } else {
-        [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:@"The video dosen't have music to download." image:nil actionButtonTitle:@"OK" cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
+        [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:IKLocalize(@"ui.music.none") image:nil actionButtonTitle:IKLocalize(@"common.ok") cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
     }
 }
 %new - (void)copyVideo:(AWEAwemeBaseViewController *)rootVC {
@@ -3752,7 +3752,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
         pasteboard.string = [downloadableURL absoluteString];
     } else {
-        [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:@"The video dosen't have music to download." image:nil actionButtonTitle:@"OK" cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
+        [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:IKLocalize(@"ui.music.none") image:nil actionButtonTitle:IKLocalize(@"common.ok") cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
     }
 }
 %new - (void)copyDecription:(AWEAwemeBaseViewController *)rootVC {
@@ -3761,7 +3761,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
         pasteboard.string = video_description;
     } else {
-        [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:@"The video dosen't have music to download." image:nil actionButtonTitle:@"OK" cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
+        [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:IKLocalize(@"ui.music.none") image:nil actionButtonTitle:IKLocalize(@"common.ok") cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
     }
 }
 %new - (void)showPostStats:(AWEAwemeBaseViewController *)rootVC {
@@ -3775,7 +3775,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         postedDate = [formatter stringFromDate:date];
     }
     NSString *stats = [NSString stringWithFormat:
-        @"Video ID: %@\nLikes: %@\nComments: %@\nShares: %@\nPlays: %@\nSaves: %@\nPosted: %@",
+        IKLocalize(@"ui.post_stats.body"),
         model.itemID ?: @"-",
         [statistics diggCount] ?: @0,
         [statistics commentCount] ?: @0,
@@ -3784,7 +3784,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         [statistics collectCount] ?: @0,
         postedDate
     ];
-    [%c(AWEUIAlertView) showAlertWithTitle:@"Post Stats" description:stats image:nil actionButtonTitle:@"OK" cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
+    [%c(AWEUIAlertView) showAlertWithTitle:IKLocalize(@"ui.menu.post_stats") description:stats image:nil actionButtonTitle:IKLocalize(@"common.ok") cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
 }
 %new - (void) downloadButtonHandler:(UIButton *)sender {
     AWEAwemeBaseViewController *rootVC = self.viewController;
@@ -3798,49 +3798,49 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
 
     if ([rootVC.interactionController isKindOfClass:%c(TTKFeedInteractionLegacyMainContainerElement)]) {
 
-     UIAction *action1 = [UIAction actionWithTitle:@"Download Video"
+     UIAction *action1 = [UIAction actionWithTitle:IKLocalize(@"ui.menu.download_video")
                                             image:[UIImage systemImageNamed:@"film"]
                                        identifier:nil
                                           handler:^(__kindof UIAction * _Nonnull action) {
                                             [self downloadVideo:rootVC];
     }];
-    UIAction *action0 = [UIAction actionWithTitle:@"Download HD Video"
+    UIAction *action0 = [UIAction actionWithTitle:IKLocalize(@"ui.menu.download_hd_video")
                                             image:[UIImage systemImageNamed:@"film"]
                                        identifier:nil
                                           handler:^(__kindof UIAction * _Nonnull action) {
                                             [self downloadHDVideo:rootVC];
     }];
-    UIAction *action2 = [UIAction actionWithTitle:@"Download Music"
+    UIAction *action2 = [UIAction actionWithTitle:IKLocalize(@"ui.menu.download_music")
                                             image:[UIImage systemImageNamed:@"music.note"]
                                        identifier:nil
                                           handler:^(__kindof UIAction * _Nonnull action) {
                                             [self downloadMusic:rootVC];
     }];
-    UIAction *action3 = [UIAction actionWithTitle:@"Copy Music link"
+    UIAction *action3 = [UIAction actionWithTitle:IKLocalize(@"ui.menu.copy_music_link")
                                             image:[UIImage systemImageNamed:@"link"]
                                        identifier:nil
                                           handler:^(__kindof UIAction * _Nonnull action) {
                                             [self copyMusic:rootVC];
     }];
-    UIAction *action4 = [UIAction actionWithTitle:@"Copy Video link"
+    UIAction *action4 = [UIAction actionWithTitle:IKLocalize(@"ui.menu.copy_video_link")
                                             image:[UIImage systemImageNamed:@"link"]
                                        identifier:nil
                                           handler:^(__kindof UIAction * _Nonnull action) {
                                             [self copyVideo:rootVC];
     }];
-    UIAction *action5 = [UIAction actionWithTitle:@"Copy Decription"
+    UIAction *action5 = [UIAction actionWithTitle:IKLocalize(@"ui.menu.copy_description")
                                             image:[UIImage systemImageNamed:@"note.text"]
                                        identifier:nil
                                           handler:^(__kindof UIAction * _Nonnull action) {
                                             [self copyDecription:rootVC];
     }];
-    UIMenu *downloadMenu = [UIMenu menuWithTitle:@"Downloads Menu"
+    UIMenu *downloadMenu = [UIMenu menuWithTitle:IKLocalize(@"ui.menu.downloads")
                                         children:@[action1, action0,action2]];
-    UIMenu *copyMenu = [UIMenu menuWithTitle:@"Copy Menu"
+    UIMenu *copyMenu = [UIMenu menuWithTitle:IKLocalize(@"ui.menu.copy")
                                         children:@[action3, action4, action5]];
     NSMutableArray *rootMenuChildren = [@[downloadMenu, copyMenu] mutableCopy];
     if ([BHIManager postStats]) {
-        UIAction *statsAction = [UIAction actionWithTitle:@"Post Stats"
+        UIAction *statsAction = [UIAction actionWithTitle:IKLocalize(@"ui.menu.post_stats")
                                                 image:[UIImage systemImageNamed:@"chart.bar"]
                                            identifier:nil
                                               handler:^(__kindof UIAction * _Nonnull action) {
@@ -3921,8 +3921,8 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         return;
     }
 
-    NSString *thisVideoTitle = currentlyHidden ? @"Show for This Video" : @"Hide for This Video";
-    NSString *allVideosTitle = currentlyHidden ? @"Show for All Videos" : @"Hide for All Videos";
+    NSString *thisVideoTitle = currentlyHidden ? IKLocalize(@"ui.hide_ui.show_this") : IKLocalize(@"ui.hide_ui.hide_this");
+    NSString *allVideosTitle = currentlyHidden ? IKLocalize(@"ui.hide_ui.show_all") : IKLocalize(@"ui.hide_ui.hide_all");
 
     UIAlertController *sheet = [UIAlertController alertControllerWithTitle:nil message:nil preferredStyle:UIAlertControllerStyleActionSheet];
 
@@ -3934,7 +3934,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
         [[NSUserDefaults standardUserDefaults] setBool:!currentlyHidden forKey:@"hide_elements_globally"];
         [weakSelf setElementsHiddenState:!currentlyHidden sender:sender];
     }]];
-    [sheet addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [sheet addAction:[UIAlertAction actionWithTitle:IKLocalize(@"common.cancel") style:UIAlertActionStyleCancel handler:nil]];
 
     if (is_iPad()) {
         sheet.popoverPresentationController.sourceView = sender;
@@ -3963,13 +3963,13 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
     if (error) {
         [self.hud dismiss];
         if (error.code != 999) {
-            [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:@"Download failed. Please try again." image:nil actionButtonTitle:@"OK" cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
+            [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:IKLocalize(@"ui.download.failed") image:nil actionButtonTitle:IKLocalize(@"common.ok") cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
         }
     }
 }
 %new - (void)downloadProgress:(float)progress {
         self.hud.tapOutsideBlock = ^(JGProgressHUD * _Nonnull HUD) {
-        self.hud.textLabel.text = @"Backgrounding ✌️";
+        self.hud.textLabel.text = IKLocalize(@"ui.hud.backgrounding");
         [self.hud dismissAfterDelay:0.4];
     };
     self.progressView.progress = progress;
@@ -3996,7 +3996,7 @@ static UIMenu *InfinitokPhotoDownloadMenu(AWEAwemeBaseViewController *rootVC, id
     if (error) {
         [self.hud dismiss];
         if (error.code != 999) {
-            [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:@"Download failed. Please try again." image:nil actionButtonTitle:@"OK" cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
+            [%c(AWEUIAlertView) showAlertWithTitle:@"Infinitok" description:IKLocalize(@"ui.download.failed") image:nil actionButtonTitle:IKLocalize(@"common.ok") cancelButtonTitle:nil actionBlock:nil cancelBlock:nil];
         }
     }
 }
@@ -5399,7 +5399,7 @@ static UIViewController *InfinitokTopVC(UIViewController *vc) {
 static void InfinitokAlert(UIViewController *p, NSString *title, NSString *msg) {
     UIViewController *top = InfinitokTopVC(p);
     UIAlertController *a = [UIAlertController alertControllerWithTitle:title message:msg preferredStyle:UIAlertControllerStyleAlert];
-    [a addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:IKLocalize(@"common.ok") style:UIAlertActionStyleDefault handler:nil]];
     [top presentViewController:a animated:YES completion:nil];
 }
 
@@ -5676,7 +5676,7 @@ static void InfinitokRegisterSavedFont(void) {
     if (!src) return;
     NSString *ext = src.pathExtension.lowercaseString;
     if (![@[@"ttf", @"otf", @"ttc"] containsObject:ext]) {
-        InfinitokAlert(self.presenter, @"Infinitok", @"Only .ttf, .otf and .ttc fonts are supported.");
+        InfinitokAlert(self.presenter, @"Infinitok", IKLocalize(@"ui.font.unsupported"));
         return;
     }
     NSString *dest = [InfinitokFontDir() stringByAppendingPathComponent:[@"custom." stringByAppendingString:ext]];
@@ -5688,12 +5688,12 @@ static void InfinitokRegisterSavedFont(void) {
     if (scoped) [src stopAccessingSecurityScopedResource];
     if (e) { InfinitokAlert(self.presenter, @"Infinitok", e.localizedDescription); return; }
     NSArray *descs = CFBridgingRelease(CTFontManagerCreateFontDescriptorsFromURL((__bridge CFURLRef)[NSURL fileURLWithPath:dest]));
-    if (!descs.count) { [fm removeItemAtPath:dest error:nil]; InfinitokAlert(self.presenter, @"Infinitok", @"That file is not a valid font."); return; }
+    if (!descs.count) { [fm removeItemAtPath:dest error:nil]; InfinitokAlert(self.presenter, @"Infinitok", IKLocalize(@"ui.font.invalid")); return; }
     NSString *ps = CFBridgingRelease(CTFontDescriptorCopyAttribute((__bridge CTFontDescriptorRef)descs.firstObject, kCTFontNameAttribute));
     [[NSUserDefaults standardUserDefaults] setObject:ps forKey:@"custom_font_name"];
     [[NSUserDefaults standardUserDefaults] setObject:dest.lastPathComponent forKey:@"custom_font_file"];
     ITLog("fonts", @"imported font %@ (%@)", ps, dest.lastPathComponent);
-    InfinitokAlert(self.presenter, @"Infinitok", [NSString stringWithFormat:@"Font \"%@\" imported. Fully close and reopen TikTok to apply it.", ps]);
+    InfinitokAlert(self.presenter, @"Infinitok", [NSString stringWithFormat:IKLocalize(@"ui.font.imported"), ps]);
 }
 @end
 static InfinitokFontPicker *sInfinitokFontPicker;
@@ -5749,7 +5749,7 @@ static void InfinitokRepostDeleteNext(NSMutableArray *queue) {
     InfinitokSetObj(model, @"completion", ^(id a, id b) {
         sRepostDeleted++;
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.8 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            sRepostProgress.message = [NSString stringWithFormat:@"Removed %ld reposts…", (long)sRepostDeleted];
+            sRepostProgress.message = [NSString stringWithFormat:IKLocalize(@"ui.reposts.progress"), (long)sRepostDeleted];
             InfinitokRepostDeleteNext(queue);
         });
     });
@@ -5761,14 +5761,14 @@ static void InfinitokRepostDeleteNext(NSMutableArray *queue) {
 }
 static void InfinitokRepostLoadPage(void) {
     if (!sRepostRunning) return;
-    if (++sRepostPass > 60) { InfinitokRepostFinish([NSString stringWithFormat:@"Stopped after %ld reposts.", (long)sRepostDeleted]); return; }
+    if (++sRepostPass > 60) { InfinitokRepostFinish([NSString stringWithFormat:IKLocalize(@"ui.reposts.stopped"), (long)sRepostDeleted]); return; }
     id mgrUser = InfinitokObj(InfinitokObj(NSClassFromString(@"NHAccountUserManager"), @"sharedInstance"), @"user");
     id uid = InfinitokObj(mgrUser, @"userID");
     Class MC = NSClassFromString(@"TTKUserProfileUpvoteItemListDataManager");
-    if (!uid || !MC) { InfinitokRepostFinish(@"Couldn't find your account or the reposts list in this TikTok version."); return; }
+    if (!uid || !MC) { InfinitokRepostFinish(IKLocalize(@"ui.reposts.not_found")); return; }
     id mgr = ((id (*)(id, SEL, id))objc_msgSend)([MC alloc], NSSelectorFromString(@"initWithUserID:"), uid);
     SEL refresh = NSSelectorFromString(@"refreshWithCompletion:");
-    if (![mgr respondsToSelector:refresh]) { InfinitokRepostFinish(@"Reposts list API not available."); return; }
+    if (![mgr respondsToSelector:refresh]) { InfinitokRepostFinish(IKLocalize(@"ui.reposts.api_unavailable")); return; }
     ((void (*)(id, SEL, id))objc_msgSend)(mgr, refresh, ^(id a, id b) {
         dispatch_async(dispatch_get_main_queue(), ^{
             id ds = InfinitokObj(mgr, @"dataSource") ?: mgr;
@@ -5779,19 +5779,19 @@ static void InfinitokRepostLoadPage(void) {
             }
             if (!items && [ds isKindOfClass:[NSArray class]]) items = ds;
             ITLog("repost-clean", @"page %ld: %lu items", (long)sRepostPass, (unsigned long)items.count);
-            if (!items.count) { InfinitokRepostFinish([NSString stringWithFormat:@"Done. Removed %ld reposts.", (long)sRepostDeleted]); return; }
+            if (!items.count) { InfinitokRepostFinish([NSString stringWithFormat:IKLocalize(@"ui.reposts.done"), (long)sRepostDeleted]); return; }
             InfinitokRepostDeleteNext([items mutableCopy]);
         });
     });
 }
 static void InfinitokStartDeleteAllReposts(UIViewController *presenter) {
-    UIAlertController *c = [UIAlertController alertControllerWithTitle:@"Delete all your reposts?" message:@"This removes every video you have reposted. It cannot be undone." preferredStyle:UIAlertControllerStyleAlert];
-    [c addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
-    [c addAction:[UIAlertAction actionWithTitle:@"Delete" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *a) {
+    UIAlertController *c = [UIAlertController alertControllerWithTitle:IKLocalize(@"ui.reposts.confirm_title") message:IKLocalize(@"ui.reposts.confirm_message") preferredStyle:UIAlertControllerStyleAlert];
+    [c addAction:[UIAlertAction actionWithTitle:IKLocalize(@"common.cancel") style:UIAlertActionStyleCancel handler:nil]];
+    [c addAction:[UIAlertAction actionWithTitle:IKLocalize(@"common.delete") style:UIAlertActionStyleDestructive handler:^(UIAlertAction *a) {
         if (sRepostRunning) return;
         sRepostRunning = YES; sRepostDeleted = 0; sRepostPass = 0; sRepostPresenter = presenter;
-        sRepostProgress = [UIAlertController alertControllerWithTitle:@"Deleting reposts" message:@"Loading…" preferredStyle:UIAlertControllerStyleAlert];
-        [sRepostProgress addAction:[UIAlertAction actionWithTitle:@"Stop" style:UIAlertActionStyleCancel handler:^(UIAlertAction *x) { sRepostRunning = NO; sRepostProgress = nil; }]];
+        sRepostProgress = [UIAlertController alertControllerWithTitle:IKLocalize(@"ui.reposts.deleting") message:IKLocalize(@"common.loading") preferredStyle:UIAlertControllerStyleAlert];
+        [sRepostProgress addAction:[UIAlertAction actionWithTitle:IKLocalize(@"common.stop") style:UIAlertActionStyleCancel handler:^(UIAlertAction *x) { sRepostRunning = NO; sRepostProgress = nil; }]];
         [InfinitokTopVC(presenter) presentViewController:sRepostProgress animated:YES completion:^{ InfinitokRepostLoadPage(); }];
     }]];
     [InfinitokTopVC(presenter) presentViewController:c animated:YES completion:nil];
@@ -5812,7 +5812,7 @@ void InfinitokPerformSettingsAction(NSString *action, UIViewController *presente
         NSString *file = [d stringForKey:@"custom_font_file"];
         if (file) [[NSFileManager defaultManager] removeItemAtPath:[InfinitokFontDir() stringByAppendingPathComponent:file] error:nil];
         [d removeObjectForKey:@"custom_font_name"]; [d removeObjectForKey:@"custom_font_file"];
-        InfinitokAlert(presenter, @"Infinitok", @"Font reset. Fully close and reopen TikTok to apply.");
+        InfinitokAlert(presenter, @"Infinitok", IKLocalize(@"ui.font.reset"));
     } else if ([action isEqualToString:@"delete_all_reposts"]) {
         InfinitokStartDeleteAllReposts(presenter);
     }

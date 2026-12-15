@@ -1,3 +1,4 @@
+#import "Localization.h"
 #import "BHMultipleDownload.h"
 
 @implementation BHMultipleDownload {
@@ -57,7 +58,7 @@
             [self.delegate downloaderDidFinishDownloadingAllFiles:_downloadedFilePaths];
         }
     } else {
-        NSError *error = [NSError errorWithDomain:NSURLErrorDomain code:-1009 userInfo:@{NSLocalizedDescriptionKey: @"All downloads failed"}];
+        NSError *error = [NSError errorWithDomain:NSURLErrorDomain code:-1009 userInfo:@{NSLocalizedDescriptionKey: IKLocalize(@"ui.download.all_failed")}];
         if ([self.delegate respondsToSelector:@selector(downloaderDidFailureWithError:)]) {
             [self.delegate downloaderDidFailureWithError:error];
         }
