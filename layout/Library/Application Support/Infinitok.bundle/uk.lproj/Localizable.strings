@@ -1,0 +1,314 @@
+/* Infinitok Settings — Ukrainian */
+
+"settings.title" = "Налаштування Infinitok";
+
+"section.feed" = "Стрічка";
+"section.profile" = "Профіль";
+"section.confirm" = "Підтвердження";
+"section.other" = "Інше";
+"section.region" = "Регіон";
+"section.live_button" = "Дія кнопки LIVE";
+"section.playback_speed" = "Швидкість відтворення";
+"section.developer" = "Розробник";
+"section.extra" = "Додаткові функції";
+
+"extra.save_comment_media.title" = "Збереження зображень із коментарів";
+"extra.save_comment_media.detail" = "Утримуйте зображення та стікери в коментарях, щоб зберегти їх";
+
+"extra.exact_follower_count.title" = "Точна кількість підписників";
+"extra.exact_follower_count.detail" = "Показувати точну кількість підписників замість скороченої";
+
+"extra.copy_comment_no_username.title" = "Копіювати коментар без імені користувача";
+"extra.copy_comment_no_username.detail" = "Утримуйте коментар, щоб скопіювати його текст без початкової згадки @, якщо вона є";
+
+"extra.post_stats.title" = "Статистика допису";
+"extra.post_stats.detail" = "Додає пункт «Статистика допису» до меню завантаження";
+
+"extra.hide_tako_button.title" = "Приховати кнопку Tako";
+"extra.hide_tako_button.detail" = "Приховує точку входу до ШІ-асистента TikTok у стрічці";
+
+"extra.translate_comments.title" = "Переклад коментарів";
+"extra.translate_comments.detail" = "Примусово показує власну кнопку перекладу TikTok під кожним коментарем";
+
+
+"extra.hide_ai_videos.title" = "Приховати відео, створені ШІ";
+"extra.hide_ai_videos.detail" = "Пропускає відео у стрічці, які TikTok позначив як контент, згенерований ШІ";
+
+"extra.watch_stories_anonymously.title" = "Анонімний перегляд історій";
+"extra.watch_stories_anonymously.detail" = "Пропускає мережевий звіт, який TikTok надсилає, коли ви переглядаєте чиюсь історію";
+
+"extra.visit_profiles_privately.title" = "Приватні відвідування профілів";
+"extra.visit_profiles_privately.detail" = "Пропускає мережевий звіт, який TikTok надсилає, коли ви відвідуєте чийсь профіль";
+
+"extra.read_chats_anonymously.title" = "Анонімне читання чатів";
+"extra.read_chats_anonymously.detail" = "Не надсилає сповіщення про прочитання, коли ви відкриваєте чат";
+
+"extra.story_download.title" = "Завантаження історій";
+"extra.story_download.detail" = "Додає кнопку завантаження до історій TikTok";
+
+"extra.story_view_count.title" = "Кількість переглядів історії";
+"extra.story_view_count.detail" = "Показує, скільки людей переглянули історію";
+
+"extra.hide_typing_indicator.title" = "Приховати індикатор набору";
+"extra.hide_typing_indicator.detail" = "Співрозмовник не бачить, що ви набираєте повідомлення";
+
+"extra.anti_delete_messages.title" = "Захист від видалення повідомлень";
+"extra.anti_delete_messages.detail" = "Зберігає вміст особистого повідомлення, навіть якщо відправник видалив або відкликав його";
+
+"extra.dm_delete_confirmation.title" = "Підтвердження видалення повідомлення";
+"extra.dm_delete_confirmation.detail" = "Запитувати перед видаленням повідомлення";
+
+"extra.disable_phone_binding_popup.title" = "Вимкнути вікно привʼязки телефону";
+"extra.disable_phone_binding_popup.detail" = "Не дозволяє TikTok набридати пропозиціями привʼязати номер телефону";
+
+"extra.save_to_vault.title" = "Зберігати завантаження в сховище";
+"extra.save_to_vault.detail" = "Також копіювати все завантажене до вбудованого медіасховища";
+
+"extra.media_vault.title" = "Медіасховище";
+"extra.media_vault.detail" = "Переглядайте, поширюйте або видаляйте все, що збережено у сховищі";
+"extra.save_dm_media.title" = "Збереження медіа з особистих повідомлень";
+"extra.save_dm_media.detail" = "Утримуйте зображення, надіслане в чаті, щоб зберегти його";
+"extra.lock_chats.title" = "Блокування чатів";
+"extra.lock_chats.detail" = "Вимагати Face ID/код-пароль для відкриття папки особистих повідомлень";
+
+"extra.lock_favorites.title" = "Блокування обраного";
+"extra.lock_favorites.detail" = "Вимагати Face ID/код-пароль для відкриття розділу «Обране»";
+
+"extra.disable_feed_refresh.title" = "Вимкнути оновлення стрічки";
+"extra.disable_feed_refresh.detail" = "Повторне натискання вкладки «Головна» більше не оновлює стрічку";
+
+"extra.exact_view_count.title" = "Точна кількість переглядів";
+"extra.exact_view_count.detail" = "Показує точну кількість переглядів і вподобань у сітці вашого профілю";
+"extra.confirm_repost.title" = "Підтвердження репосту";
+"extra.confirm_repost.detail" = "Запитувати перед репостом відео";
+
+"extra.confirm_favorite.title" = "Підтвердження додавання до обраного";
+"extra.confirm_favorite.detail" = "Запитувати перед збереженням відео в обране";
+
+"extra.confirm_send_comment.title" = "Підтвердження надсилання коментаря";
+"extra.confirm_send_comment.detail" = "Запитувати перед публікацією коментаря";
+"extra.hide_caption.title" = "Приховати опис/хештеги";
+"extra.hide_caption.detail" = "Приховує текст опису відео у стрічці";
+
+"extra.hide_comments_button.title" = "Приховати кнопку коментарів";
+"extra.hide_comments_button.detail" = "Приховує кнопку коментарів і їх кількість у стрічці";
+
+"extra.hide_likes_button.title" = "Приховати кнопку вподобань";
+"extra.hide_likes_button.detail" = "Приховує кнопку вподобань і їх кількість у стрічці";
+
+"extra.hide_music.title" = "Приховати назву аудіо";
+"extra.hide_music.detail" = "Приховує назву звуку/музики у стрічці";
+
+"extra.hide_share_button.title" = "Приховати кнопку «Поділитися»";
+"extra.hide_share_button.detail" = "Приховує кнопку «Поділитися» у стрічці";
+
+"extra.hide_search_button.title" = "Приховати кнопку пошуку";
+"extra.hide_search_button.detail" = "Приховує значок пошуку";
+
+"extra.hide_account_suggestions.title" = "Приховати рекомендації акаунтів";
+"extra.hide_account_suggestions.detail" = "Приховує картки рекомендованих акаунтів (евристика)";
+"extra.hide_live_button.title" = "Приховати кнопку LIVE";
+"extra.hide_live_button.detail" = "Приховує кнопку входу в LIVE у стрічці";
+"extra.hide_download_button_native.title" = "Приховати кнопку завантаження";
+"extra.hide_download_button_native.detail" = "Приховує рідну панель/кнопку завантаження TikTok на відео";
+"extra.hide_video_button.title" = "Приховати кнопку відео";
+"extra.hide_video_button.detail" = "Приховує кнопку \"+\" на панелі вкладок, яка використовується для запису/публікації нового відео";
+
+
+"extra.fast_logout.title" = "Швидкий вихід";
+"extra.fast_logout.detail" = "Пропускає підтвердження при виході з акаунта";
+
+"extra.auto_clear_history.title" = "Автоочищення історії";
+"extra.auto_clear_history.detail" = "Очищає історію пошуку невдовзі після запуску (евристика)";
+"extra.persistent_progress_slider.title" = "Постійний повзунок прогресу";
+"extra.persistent_progress_slider.detail" = "Тримає перетягуваний рядок прогресу завжди видимим на відео";
+
+"extra.exact_timestamp.title" = "Показувати точний час публікації";
+"extra.exact_timestamp.detail" = "Показує точний час публікації відео, а не лише відносну дату";
+
+"extra.oled_mode.title" = "Режим OLED";
+"extra.oled_mode.detail" = "Суцільно чорний фон і темна клавіатура в усьому додатку";
+
+"extra.faster_feed_scrolling.title" = "Швидше прокручування стрічки";
+"extra.faster_feed_scrolling.detail" = "Зменшує гальмування прокрутки, щоб гортання стрічки було жвавішим";
+
+"extra.show_only_favorites.title" = "Показувати лише обране";
+"extra.show_only_favorites.detail" = "Приховує вкладки звуків/хештегів/користувачів в обраному (евристика)";
+
+
+
+"extra.force_new_profile_ui.title" = "Примусовий новий інтерфейс профілю";
+"extra.force_new_profile_ui.detail" = "Примусово вмикає новий дизайн профілю, який TikTok тестує";
+"extra.profile_background_enabled.title" = "Фон профілю (Змінити фон)";
+"extra.profile_background_enabled.detail" = "Розблоковує редактор фону профілю в розділі «Редагувати профіль». Перевідкрийте «Редагувати профіль», щоб застосувати.";
+"extra.enable_voice_messages.title" = "Увімкнути голосові повідомлення";
+"extra.enable_voice_messages.detail" = "Примусово вмикає запис голосових повідомлень у чаті там, де TikTok обмежує його за регіоном";
+"extra.remove_account_limit.title" = "Зняти ліміт кількості акаунтів";
+"extra.remove_account_limit.detail" = "Обходить обмеження TikTok на кількість акаунтів, у які можна увійти одночасно";
+
+"extra.show_region_badge.title" = "Показувати значок регіону контенту";
+"extra.show_region_badge.detail" = "Показує невеликий прапор на відео у стрічці, що вказує регіон автора";
+
+"extra.custom_accent_color.title" = "Власний акцентний колір";
+"extra.custom_accent_color.detail" = "Використовувати колір, обраний нижче, як тон додатка замість стандартного кольору TikTok";
+
+"extra.pick_accent_color.title" = "Вибрати акцентний колір";
+"extra.pick_accent_color.detail" = "Відкриває системний вибір кольору";
+
+/* Added for the data-driven settings rebuild — new sections + previously-unlocalized rows */
+
+"settings.hide_ads.title" = "Приховати рекламу";
+"settings.hide_ads.detail" = "Приховує всю рекламу в додатку";
+"settings.download_button.title" = "Кнопка завантаження";
+"settings.download_button.detail" = "Вмикає кнопку завантаження для відео";
+"settings.share_sheet.title" = "Меню «Поділитися»";
+"settings.share_sheet.detail" = "Вмикає параметри поширення в меню «Поділитися»";
+"settings.remove_watermark.title" = "Видалити водяний знак";
+"settings.remove_watermark.detail" = "Видаляє водяний знак TikTok з відео";
+"settings.remove_elements_button.title" = "Кнопка показати/приховати інтерфейс";
+"settings.remove_elements_button.detail" = "Показати або приховати кнопку інтерфейсу";
+"settings.stop_play.title" = "Зупинити відтворення";
+"settings.stop_play.detail" = "Автоматично зупиняти відтворення відео";
+"settings.auto_play.title" = "Автовідтворення наступного відео";
+"settings.auto_play.detail" = "Автоматично відтворювати наступне відео";
+"settings.show_porgress_bar.title" = "Показувати рядок прогресу";
+"settings.show_porgress_bar.detail" = "Показує рядок прогресу під час відтворення відео";
+"settings.buttons_on_right.title" = "Кнопки праворуч";
+"settings.buttons_on_right.detail" = "Переміщує кнопки завантаження та приховування інтерфейсу вправо";
+"settings.show_username.title" = "Показувати імена користувачів";
+"settings.show_username.detail" = "Показує імена користувачів на відео";
+"settings.disable_unsensitive.title" = "Вимкнути чутливий контент";
+"settings.disable_unsensitive.detail" = "Вимикає фільтр чутливого контенту";
+"settings.disable_warnings.title" = "Вимкнути попередження";
+"settings.disable_warnings.detail" = "Вимикає попередження TikTok";
+"settings.disable_live.title" = "Вимкнути прямі трансляції";
+"settings.disable_live.detail" = "Вимикає прямі відеотрансляції";
+"settings.skip_recommnedations.title" = "Пропускати рекомендації";
+"settings.skip_recommnedations.detail" = "Пропускає рекомендовані відео";
+"settings.save_profile.title" = "Збереження профілю";
+"settings.save_profile.detail" = "Зберігає дані профілю в буфер обміну";
+"settings.copy_profile_information.title" = "Копіювання профілю";
+"settings.copy_profile_information.detail" = "Копіювати інформацію профілю";
+"settings.video_like_count.title" = "Кількість вподобань відео";
+"settings.video_like_count.detail" = "Показує кількість вподобань на відео";
+"settings.video_upload_date.title" = "Дата завантаження відео";
+"settings.video_upload_date.detail" = "Показує дату завантаження відео";
+"settings.like_confirm.title" = "Підтвердження вподобання";
+"settings.like_confirm.detail" = "Запитувати перед вподобанням відео";
+"settings.like_comment_confirm.title" = "Підтвердження вподобання коментаря";
+"settings.like_comment_confirm.detail" = "Запитувати перед вподобанням коментаря";
+"settings.dislike_comment_confirm.title" = "Підтвердження дизлайка коментаря";
+"settings.dislike_comment_confirm.detail" = "Запитувати перед дизлайком коментаря";
+"settings.follow_confirm.title" = "Підтвердження підписки";
+"settings.follow_confirm.detail" = "Запитувати перед підпискою на користувача";
+"settings.en_region.title" = "Увімкнути зміну регіону";
+"settings.en_region.detail" = "Вмикає можливість зміни регіону";
+"settings.en_livefunc.title" = "Дія кнопки LIVE";
+"settings.en_livefunc.detail" = "Змінює стандартну дію кнопки LIVE";
+"settings.playback_en.title" = "Швидкість відтворення";
+"settings.playback_en.detail" = "Вмикає постійну швидкість відтворення.";
+"section.privacy" = "Приватність та анонімність";
+"section.messages" = "Повідомлення";
+"section.media" = "Медіа та сховище";
+"section.appearance" = "Вигляд";
+"section.feed_content" = "Вміст стрічки";
+"section.fake_profile" = "Фальшивий профіль";
+"settings.en_fake.title" = "Увімкнути фальшиві зміни";
+"settings.en_fake.detail" = "Вмикає фальшиві зміни профілю";
+"settings.fake_verify.title" = "Фальшива верифікація";
+"settings.fake_verify.detail" = "Робить так, щоб ваш акаунт виглядав верифікованим";
+"settings.extended_bio.title" = "Розширений опис профілю";
+"settings.extended_bio.detail" = "Розширює розділ опису вашого профілю";
+"settings.extended_comment.title" = "Розширені коментарі";
+"settings.extended_comment.detail" = "Збільшує довжину ваших коментарів";
+"settings.upload_hd.title" = "Завантаження в HD";
+"settings.upload_hd.detail" = "Завантажує відео у якості HD";
+"section.security" = "Безпека";
+"settings.padlock.title" = "Блокування додатка";
+"settings.padlock.detail" = "Блокує додаток код-паролем";
+"settings.open_in_browser.title" = "Завжди відкривати в Safari";
+"settings.open_in_browser.detail" = "Завжди відкриває посилання в Safari";
+"settings.debug_logging.title" = "Журнал налагодження";
+"settings.debug_logging.detail" = "Записує діагностику Infinitok у консоль пристрою. За замовчуванням вимкнено.";
+"settings.export_debug_log.title" = "Експортувати журнал налагодження";
+"settings.export_debug_log.detail" = "Поділитися файлом журналу налагодження";
+"settings.export_debug_log.empty_title" = "Журналу ще немає";
+"settings.export_debug_log.empty_message" = "Ще нічого не записано. Спробуйте відтворити проблему, а потім експортуйте знову.";
+"settings.clear_debug_log.title" = "Очистити журнал налагодження";
+"settings.clear_debug_log.confirm_title" = "Очистити журнал налагодження?";
+"settings.clear_debug_log.confirm_message" = "Це видалить файл журналу на цьому пристрої. Цю дію не можна скасувати.";
+"common.cancel" = "Скасувати";
+"common.delete" = "Видалити";
+"common.ok" = "OK";
+"common.retry" = "Повторити";
+"settings.contributors.title" = "Автори внесків";
+"settings.contributors.parse_error" = "Не вдалося прочитати список авторів внесків. Спробуйте ще раз за мить.";
+"settings.contributors.empty" = "Авторів внесків не знайдено.";
+"settings.search.placeholder" = "Пошук налаштувань";
+"settings.version_footer" = "Infinitok v%@";
+"settings.app_icon.title" = "Значок додатка";
+"settings.app_icon.detail" = "Змінити значок Infinitok";
+"settings.app_icon.default_name" = "За замовчуванням";
+"settings.app_icon.selected" = "Вибрано";
+"settings.app_icon.tap_to_apply" = "Натисніть, щоб застосувати";
+"settings.app_icon.footer" = "Зміна значків на головному екрані може зайняти трохи часу.";
+"settings.app_icon.unsupported" = "Цей пристрій або спосіб встановлення не підтримує альтернативні значки.";
+"settings.app_icon.signing_error" = "iOS відхилила зміну значка. Повністю перезавантажте пристрій і спробуйте ще раз. Якщо не допоможе — цей спосіб встановлення, імовірно, цього не дозволяє.";
+"settings.hide_ui_button_mode.title" = "Поведінка кнопки приховування інтерфейсу";
+"settings.hide_ui_button_mode.menu" = "Запитувати щоразу";
+"settings.hide_ui_button_mode.this_video" = "Лише це відео";
+"settings.hide_ui_button_mode.all" = "Усі відео";
+"extra.ghost_mode.title" = "Режим привида";
+"extra.ghost_mode.detail" = "Оберіть, яку активність приховує режим привида.";
+"ghost.excluded_users" = "Виключені користувачі";
+"ghost.exclusions.detail" = "Сповіщення про прочитання, перегляди історій, перегляди профілів та індикатор набору працюють як зазвичай для цих користувачів, коли TikTok може визначити одержувача.";
+"ghost.add_user" = "Виключити користувача";
+"ghost.add_user.detail" = "Введіть числовий ID користувача TikTok. Якщо ввімкнено «Копіювати інформацію профілю», утримуйте підпис профілю та оберіть «Копіювати ID користувача».";
+"ghost.user_id" = "ID користувача TikTok";
+"ghost.add" = "Додати";
+"ghost.invalid_user_id" = "Недійсний ID користувача TikTok";
+"ghost.copy_user_id" = "Копіювати ID користувача";
+"ghost.hide_online_status" = "Приховати статус «в мережі»";
+"ghost.hide_friends_feed_views" = "Приховати перегляди у стрічці друзів";
+"ghost.hide_repost_views" = "Приховати перегляди репостів";
+"settings.liquid_glass_tab_bar.title" = "Увімкнути панель вкладок Liquid Glass";
+"settings.liquid_glass_tab_bar.detail" = "Використовувати Liquid Glass на сумісних пристроях. Перезапустіть TikTok після зміни цього налаштування.";
+"settings.offline_video_picker.title" = "Вибрати кількість завантажень";
+"settings.offline_video_picker.detail" = "Відкриває вибір TikTok для підтримуваних кількостей та автоналаштування, коли воно доступне.";
+"settings.offline_video_picker.unavailable" = "Вибір офлайн-відео TikTok недоступний";
+"section.offline_videos" = "Офлайн-відео";
+"settings.open_flex.title" = "Відкрити FLEX";
+"extra.hide_feed_tabs.title" = "Приховати вкладки стрічки";
+"extra.hide_feed_tabs.detail" = "Приховує рядок вкладок «Підписки» / «Друзі» / «Для вас» угорі стрічки.";
+"extra.hide_tab_slot_second.title" = "Приховати вкладку друзів";
+"extra.hide_tab_slot_second.detail" = "Приховує вкладку «Друзі» на нижній панелі та рівномірно розташовує решту.";
+"extra.hide_tab_slot_last.title" = "Приховати вкладку профілю";
+"extra.hide_tab_slot_last.detail" = "Приховує вкладку «Профіль» на нижній панелі та рівномірно розташовує решту.";
+"extra.full_length_comments.title" = "Коментарі повної довжини";
+"extra.full_length_comments.detail" = "Розгортає довгі коментарі повністю замість їх скорочення.";
+"extra.font_import.title" = "Імпортувати власний шрифт";
+"extra.font_import.detail" = "Оберіть файл .ttf, .otf або .ttc, щоб використовувати його як шрифт TikTok.";
+"extra.font_reset.title" = "Скинути власний шрифт";
+"extra.font_reset.detail" = "Повернутися до стандартного шрифту TikTok.";
+"extra.delete_all_reposts.title" = "Видалити всі репости";
+"extra.delete_all_reposts.detail" = "Видаляє кожне відео, яке ви репостнули.";
+
+"extra.hide_find_similar.title" = "Приховати «Знайти схоже»";
+
+"extra.hide_tab_bar_text.title" = "Приховати текст панелі вкладок";
+"extra.hide_tab_bar_text.detail" = "Видаляє підписи під значками панелі вкладок.";
+
+"extra.enable_comment_repost.title" = "Увімкнути репости коментарів";
+"extra.enable_comment_repost.detail" = "Вмикає функцію репосту коментаря в TikTok. Перезапустіть TikTok після зміни.";
+"extra.hide_find_similar.detail" = "Видаляє кнопки \"Знайти схоже\" / \"Шукати це зображення\" та теги покупок на відео й фото.";
+
+// CleanIdentity
+"section.clean_identity" = "Особистість і музика";
+"clean_identity.video_usernames.title" = "Приховати імена користувачів на відео";
+"clean_identity.video_usernames.detail" = "Приховує імʼя автора на відео у стрічці.";
+"clean_identity.all_avatars.title" = "Приховати всі аватари та інформацію профілю";
+"clean_identity.all_avatars.detail" = "Приховує всі зображення профілю, зокрема малі аватари в пошуку та популярних LIVE, а також імена в пошуку/на сторінках профілів і описи профілів.";
+"clean_identity.music_disc.title" = "Приховати музичний диск";
+"clean_identity.music_disc.detail" = "Приховує диск, що обертається, і вигляд музики.";
+"clean_identity.comment_usernames.title" = "Приховати імена в коментарях";
+"clean_identity.comment_usernames.detail" = "Приховує імена в коментарях, імена авторів і згадки @.";
