@@ -88,6 +88,12 @@ static NSString *const kInfinitokSelectedIconDefaultsKey = @"infinitok_selected_
 }
 
 - (NSString *)prettifiedName:(NSString *)key {
+    // Translated name if the strings files have one (settings.app_icon.name.<folder name>), else the folder name.
+    NSString *lookupKey = [@"settings.app_icon.name." stringByAppendingString:key];
+    NSString *localized = IKLocalize(lookupKey);
+    if (localized.length > 0 && ![localized isEqualToString:lookupKey]) {
+        return localized;
+    }
     return [key stringByReplacingOccurrencesOfString:@"_" withString:@" "];
 }
 
